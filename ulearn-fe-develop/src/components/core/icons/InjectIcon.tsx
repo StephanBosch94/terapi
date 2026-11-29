@@ -3,7 +3,7 @@ import InjectSVG from "./InjectSVG";
 import Skeleton from "@mui/material/Skeleton";
 import { styled } from "@mui/material/styles";
 import Box from "@mui/material/Box";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 
 const fallbackSizePx = 16;
 const FallbackComponent = styled(Box)(() => ({
@@ -50,7 +50,7 @@ const InjectIcon = (props: PropsType) => (
                     variant="rectangular"
                     width={props.size ?? fallbackSizePx}
                     height={props.size ?? fallbackSizePx}
-                    sx={{ borderRadius: "4px" }}
+                    sx={{ borderRadius: RADIUS.XS }}
                 />
             ))
         }

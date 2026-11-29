@@ -1,4 +1,5 @@
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, FONTS, GRADIENTS, RADIUS, SHADOWS } from "components/styles/constants/ColorsConstatnts";
+import { HeroBackgroundBoxStyled } from "components/styles/boxes/HeroStyled";
 import { styled, experimental_sx as sx } from "@mui/material/styles";
 import React, { useContext, useEffect, useState, useMemo } from "react";
 import PStyled from "components/styles/typography/PStyled";
@@ -21,9 +22,42 @@ import CheckIcon from "assets/check-circle.svg";
 import Body1Styled from "components/styles/typography/Body1Styled";
 
 const Spacing = { xs: "32px", md: "60px" }
-const BackgroundBoxStyled = styled(Box)(() => sx({
-    backgroundColor: COLORS.WHITE,
-    padding: { xs: "32px 0px", md: "80px 0px" }
+const BackgroundBoxStyled = HeroBackgroundBoxStyled;
+
+const HeroImageFrameStyled = styled(Box)(() => sx({
+    position: "relative",
+    flex: "0 0 auto",
+    maxWidth: { xs: "100%", md: "520px" },
+    "::before": {
+        content: '""',
+        position: "absolute",
+        inset: { xs: "-12px", md: "-24px" },
+        borderRadius: RADIUS.XL,
+        background: "linear-gradient(140deg, rgba(91,72,232,0.22), rgba(255,128,82,0.18) 60%, rgba(201,242,107,0.22))",
+        filter: "blur(28px)",
+        zIndex: 0
+    },
+    img: {
+        position: "relative",
+        zIndex: 1,
+        display: "block",
+        maxWidth: "100%",
+        height: "auto",
+        filter: "drop-shadow(0 24px 48px rgba(16,18,35,0.16))"
+    }
+})) as typeof Box;
+
+const FeaturePillStyled = styled(Box)(() => sx({
+    display: "inline-flex",
+    alignItems: "center",
+    gap: "8px",
+    padding: "6px 14px 6px 8px",
+    borderRadius: RADIUS.PILL,
+    backgroundColor: "rgba(255,255,255,0.8)",
+    backdropFilter: "blur(8px)",
+    border: `1px solid ${COLORS.BLACK_10}`,
+    boxShadow: SHADOWS.XS,
+    alignSelf: { xs: "flex-start", sm: "auto" }
 })) as typeof Box;
 
 const TopHeroSectionStyled = styled(Box)(() => sx({
@@ -32,22 +66,32 @@ const TopHeroSectionStyled = styled(Box)(() => sx({
     justifyContent: "center",
     alignItems: "start",
     height: "100%",
-    gap: { xs: "16px", md: "24px" },
-    paddingRight: { xs: "0px", md: "40px" }
+    gap: { xs: "20px", md: "28px" },
+    paddingRight: { xs: "0px", md: "24px" }
 })) as typeof Box;
 
 const FeatureIcon = styled(Box)(() =>({
     display: "flex",
     alignItems: "center",
+    justifyContent: "center",
+    width: "24px",
+    height: "24px",
+    borderRadius: RADIUS.PILL,
+    backgroundColor: COLORS.GREEN_10,
     svg:{
-        color: COLORS.PRIMARY,
+        color: COLORS.GREEN,
+        width: "16px",
+        height: "16px"
     }
 })) as typeof Box;
 
 const AnimationContainerBoxStyled = styled(Typography)(() => sx({
-    fontWeight: "800 !important",
-    fontSize: { xs: "2rem", md: "3rem" },
-    lineHeight: { xs: "3.2rem", md: "4.2rem" },
+    fontFamily: FONTS.DISPLAY,
+    fontWeight: "700 !important",
+    letterSpacing: "-0.018em",
+    fontSize: { xs: "2.5rem", md: "4.25rem" },
+    lineHeight: { xs: "2.875rem", md: "4.5rem" },
+    color: COLORS.BLACK,
     transition: "all 1s ease",
     "> *": {
         width: "fit-content",
@@ -58,17 +102,23 @@ const AnimationContainerBoxStyled = styled(Typography)(() => sx({
     },
     "b": {
         transition: "all 1s ease",
-        borderRight: `.12em solid ${COLORS.PRIMARY}`, /* The typwriter cursor */
+        borderRight: `.08em solid ${COLORS.ACCENT}`, /* The typwriter cursor */
+        paddingRight: "0.04em",
         whiteSpace: "nowrap", /* Keeps the content on a single line */
         color: COLORS.PRIMARY,
-        fontWeight: "800 !important",
-        fontSize: { xs: "2rem", md: "3rem" },
+        backgroundImage: "linear-gradient(100deg, rgb(91,72,232) 0%, rgb(140,92,255) 55%, rgb(255,128,82) 100%)",
+        WebkitBackgroundClip: "text",
+        backgroundClip: "text",
+        WebkitTextFillColor: "transparent",
+        fontWeight: "700 !important",
+        fontSize: "inherit",
         "> .underline": {
             color: COLORS.BACKGROUND,
         },
     },
     ".selected": {
-        backgroundColor: COLORS.PRIMARY_10
+        backgroundColor: COLORS.PRIMARY_10,
+        borderRadius: RADIUS.XS
     }
 })) as typeof Typography;
 
@@ -77,6 +127,7 @@ const ContainerCustomStyled = styled(ContainerStyled)(() => sx({
     display: "flex",
     gap: "24px",
     flexDirection: "column",
+    animationTimingFunction: "cubic-bezier(0.2, 0, 0, 1)",
 })) as typeof ContainerStyled;
 
 const ImageSectionGridStyled = styled(Grid)(() => sx({
@@ -162,11 +213,13 @@ const StudentHeroHeader = () => {
         <Box >
             <TopHeroSectionStyled>
                 <AnimatedText />
-                <PStyled sx={{ textAlign: "left", maxWidth: "760px", lineHeight: "2rem" }}>{t(TRANSLATION_KEYS.STUDENT_HERO.DESCRIPTION)}</PStyled>
-                <Link href={routes.search.path} style={{ textDecoration: "none" }}><PrimaryButton>{t(TRANSLATION_KEYS.STUDENT_HERO.GET_STARTED)} <ArrowIcon /></PrimaryButton></Link>
-                <Box sx={{display: "flex", flexFlow: "row noWrap", gap: "4px"}}>
-                    <FeatureIcon><CheckIcon /></FeatureIcon>
-                    <Body1Styled sx={{ textAlign: "left", maxWidth: "760px", color: COLORS.BLACK }}>{t(TRANSLATION_KEYS.STUDENT_HERO.FEATURE)}</Body1Styled>
+                <PStyled sx={{ textAlign: "left", maxWidth: "580px", fontSize: { xs: "1.0625rem", md: "1.1875rem" }, lineHeight: 1.6 }}>{t(TRANSLATION_KEYS.STUDENT_HERO.DESCRIPTION)}</PStyled>
+                <Box sx={{ display: "flex", flexDirection: { xs: "column", sm: "row" }, alignItems: { xs: "stretch", sm: "center" }, gap: "16px", width: { xs: "100%", sm: "auto" }, marginTop: "4px" }}>
+                    <Link href={routes.search.path} style={{ textDecoration: "none" }}><PrimaryButton sx={{ padding: "15px 28px", fontSize: "1rem", width: { xs: "100%", sm: "auto" } }}>{t(TRANSLATION_KEYS.STUDENT_HERO.GET_STARTED)} <ArrowIcon /></PrimaryButton></Link>
+                    <FeaturePillStyled>
+                        <FeatureIcon><CheckIcon /></FeatureIcon>
+                        <Body1Styled sx={{ textAlign: "left", color: COLORS.BLACK_80, fontWeight: 500 }}>{t(TRANSLATION_KEYS.STUDENT_HERO.FEATURE)}</Body1Styled>
+                    </FeaturePillStyled>
                 </Box>
             </TopHeroSectionStyled>
         </Box>
@@ -192,7 +245,9 @@ const MobileStudentHero = () => {
             <ContainerCustomStyled>
                 <Box sx={{ display: "flex", flexDirection: { xs: "column", md: "row" }, justifyContent: "center", gap: Spacing }}>
                     <StudentHeroHeader />
-                    <StudentHeroMobileImage src="/images/student_hero_mobile.png" blurDataUrl={LOADING_IMAGES.STUDENT_HERO.MOBILE} height={imageDimensionsMobile.height} width={imageDimensionsMobile.width} />
+                    <HeroImageFrameStyled>
+                        <StudentHeroMobileImage src="/images/student_hero_mobile.png" blurDataUrl={LOADING_IMAGES.STUDENT_HERO.MOBILE} height={imageDimensionsMobile.height} width={imageDimensionsMobile.width} />
+                    </HeroImageFrameStyled>
                 </Box>
             </ContainerCustomStyled>
         </BackgroundBoxStyled>
@@ -205,9 +260,11 @@ const DesktopStudentHero = () => {
     return (
         <BackgroundBoxStyled>
             <ContainerCustomStyled>
-                <Box sx={{ display: "flex", flexDirection: { xs: "row", md: "row !important" }, justifyContent: "center", gap: Spacing }}>
+                <Box sx={{ display: "flex", flexDirection: { xs: "row", md: "row !important" }, justifyContent: "space-between", alignItems: "center", gap: Spacing }}>
                     <StudentHeroHeader />
-                    <StudentHeroDesktopImage src="/images/student_hero_desktop.png" blurDataUrl={LOADING_IMAGES.STUDENT_HERO.DESKTOP} height={imageDimensions.height} width={imageDimensions.width} />
+                    <HeroImageFrameStyled>
+                        <StudentHeroDesktopImage src="/images/student_hero_desktop.png" blurDataUrl={LOADING_IMAGES.STUDENT_HERO.DESKTOP} height={imageDimensions.height} width={imageDimensions.width} />
+                    </HeroImageFrameStyled>
                 </Box>
             </ContainerCustomStyled>
         </BackgroundBoxStyled>

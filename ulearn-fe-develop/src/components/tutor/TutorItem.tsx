@@ -5,7 +5,7 @@ import { TRANSLATION_KEYS } from "core/constants/translationConstants";
 import { AppUserOverviewVM } from "core/services/Types/AppTypes";
 import PStyled from "components/styles/typography/PStyled";
 import { getProfilePhotoUrl } from "core/services/Utils/imageUtil";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import { getUserRating, getUserName, getShortenDescription } from "core/services/Utils/userUtils";
 import TutorSubjectBox from "./TutorSubjectBox";
 import StarIcon from "assets/star-filled.svg";
@@ -32,7 +32,7 @@ const ItemBoxStyled = styled(Box)(() => sx({
     padding: "16px",
     display: "flex",
     gap: "24px",
-    borderRadius: "8px",
+    borderRadius: RADIUS.LG,
     "a": {
         textDecoration: "none", color: COLORS.BLACK
     },
@@ -51,8 +51,8 @@ const ProfilePhotoGridStyled = styled(Grid)(() => sx({
     "img": {
         width: "202px",
         height: "auto",
-        borderRadius: "8px",
-        border: `1px solid ${COLORS.BLACK_10}`
+        borderRadius: RADIUS.MD,
+        backgroundColor: COLORS.BLACK_5
     }
 })) as typeof Grid;
 
@@ -69,8 +69,9 @@ const MobileHeaderDescriptionGridStyled = styled(Grid)(() => sx({
 
 const UserPriceBoxStyled = styled(Box)(() => sx({
     color: COLORS.BLACK,
-    fontSize: { xs: "1rem", md: "1.5rem" },
-    fontWeight: 700
+    fontSize: { xs: "1rem", md: "1.625rem" },
+    fontWeight: 700,
+    letterSpacing: "-0.02em"
 })) as typeof Box;
 
 const IconStyled = styled(Box)(() => sx({
@@ -89,8 +90,10 @@ const AvatarStyled = styled(Box)(() => sx({
 
 const DesktopRightSectionBox = styled(Box)(() => sx({
     borderLeft: `1px solid ${COLORS.BLACK_10}`,
-    padding: "4px 8px 0px 24px",
-    minWidth: "240px",
+    padding: "4px 8px 4px 24px",
+    marginLeft: "auto",
+    minWidth: "260px",
+    gap: "16px",
     display: "flex",
     flexFlow: "column",
     alignItems: "start",
@@ -149,13 +152,12 @@ const ReservationDesktopButton = ({ user }: { user: AppUserOverviewVM }) => {
     )
 }
 
-const ReservationMobileButton = ({ user }: { user: AppUserOverviewVM }) => {
+// Rendered inside the card's link (same destination), so it must not be a link itself.
+const ReservationMobileButton = () => {
     const { t } = useTranslation();
 
     return (
-        <Link href={routes.tutorIdPage.path(user.userId!)} style={{ width: "100%" }}>
-            <PrimaryButtonRectangle sx={{ width: "100%" }}>{t(TRANSLATION_KEYS.TUTOR_ITEM.RESERVATION)}</PrimaryButtonRectangle>
-        </Link>
+        <PrimaryButtonRectangle component="span" sx={{ width: "100%" }}>{t(TRANSLATION_KEYS.TUTOR_ITEM.RESERVATION)}</PrimaryButtonRectangle>
     )
 }
 
@@ -222,7 +224,7 @@ const TutorItemMobile = ({ user }: { user: (AppUserOverviewVM) }) => {
                 <Box sx={{ padding: "12px 0px 16px 0px", overflowX: "hidden" }}>
                     <TutorDescription user={user} maxLength={250} />
                 </Box>
-                <ReservationMobileButton user={user} />
+                <ReservationMobileButton />
             </Link>
         </ItemBoxStyled>
     )

@@ -1,6 +1,6 @@
 
 import { styled } from "@mui/material/styles";
-import { COLORS } from "./constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "./constants/ColorsConstatnts";
 import Box from "@mui/material/Box";
 import { experimental_sx as sx } from "@mui/material/styles";
 
@@ -9,8 +9,9 @@ export const PhoneInputBoxStyled = styled(Box)(() => sx({
     width: "100%",
     display: "inline-flex",
     border: `1px solid ${(COLORS.BLACK_10)}`,
-    background: COLORS.PRIMARY_10,
-    borderRadius: "4px",
+    background: COLORS.WHITE,
+    borderRadius: RADIUS.MD,
+    overflow: "hidden",
     ":hover": {
         borderColor: `${COLORS.BLACK_40} !important`,
         cursor: "pointer"

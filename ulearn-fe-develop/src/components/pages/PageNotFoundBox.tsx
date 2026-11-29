@@ -2,7 +2,7 @@ import { styled, experimental_sx as sx } from "@mui/material/styles";
 import { PrimaryButton } from "components/styles/PrimaryButton";
 import PStyled from "components/styles/typography/PStyled";
 import React from "react";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
 import { useTranslation } from "components/core/TranslationProvider";
 import routes from "routes/routes";
@@ -17,7 +17,7 @@ const StyledBox = styled(Box)(() => sx({
     padding: "40px",
     display: "flex",
     flexDirection: "column",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     border: `1px solid ${COLORS.BLACK_10}`,
     alignItems: "center",
     textAlign: "center",

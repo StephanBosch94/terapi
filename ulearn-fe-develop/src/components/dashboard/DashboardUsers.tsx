@@ -6,7 +6,7 @@ import { TRANSLATION_KEYS } from "core/constants/translationConstants";
 import { getProfilePhotoThumbnailUrl } from "core/services/Utils/imageUtil";
 import { getUserName } from "core/services/Utils/userUtils";
 import { useTranslation } from "components/core/TranslationProvider";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import ErrorLarge from "components/core/error/ErrorLarge";
 import { LoadingStatusEnum } from "core/constants/enums/LoadingStatusEnum";
 import routes from "routes/routes";
@@ -37,7 +37,7 @@ const AvatarStyled = styled(Avatar)(() => sx({
 
 const YourStudentsBoxStyled = styled(Box)(() => sx({
     width: "100%",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     display: "flex",
     border: `1px solid ${COLORS.BLACK_10}`,
     flexDirection: "column",
@@ -48,7 +48,7 @@ const YourStudentsBoxStyled = styled(Box)(() => sx({
 const YourStudentListBoxStyled = styled(Box)(() => sx({
     display: "flex",
     flexDirection: "column",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     backgroundColor: COLORS.WHITE,
 })) as typeof Box;
 
@@ -57,7 +57,7 @@ const StudentItemBoxStyled = styled(Box)(() => sx({
     flexDirection: "row",
     justifyContent: "space-between",
     gap: "8px",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     width: "100%",
 })) as typeof Box;
 

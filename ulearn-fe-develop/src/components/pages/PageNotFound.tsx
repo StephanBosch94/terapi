@@ -13,7 +13,7 @@ const StyledContainer = styled(Container)(() => ({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  height: "calc(100vh - 56px)",
+  height: "calc(100vh - 64px)",
 })) as typeof Container;
 
 const BackgroundBoxStyled = styled(Box)(() => ({

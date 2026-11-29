@@ -1,5 +1,5 @@
 import { styled } from "@mui/material/styles";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import { COMMON_CONSTANTS } from "core/constants/commonConstants";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
 import { NumberOfLessonsType, selectDuration, selectNumberOfLessons, setNumberOfLessons } from "core/redux/availabilityCalendarSlice";
@@ -77,7 +77,7 @@ const LessonSaleTypographyStyled = styled(CaptionTextStyled)({
 }) as typeof CaptionTextStyled;
 
 const MostPopularEmptyBox = styled(Box)(() => ({
-    borderRadius: "4px 4px 0px 0px",
+    borderRadius: `${RADIUS.MD} ${RADIUS.MD} 0px 0px`,
     display: "flex",
     alignItems: "center",
     justifyContent: "center",

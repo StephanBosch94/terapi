@@ -1,5 +1,5 @@
 import { experimental_sx as sx, styled } from "@mui/system";
-import { COLORS } from "./constants/ColorsConstatnts";
+import { COLORS, RADIUS, SHADOWS, TRANSITIONS } from "./constants/ColorsConstatnts";
 import Box from "@mui/material/Box";
 
 export const SocialButtonStyled = styled(Box)(() => sx({
@@ -10,13 +10,17 @@ export const SocialButtonStyled = styled(Box)(() => sx({
     minWidth: "max-content",
     gap: "8px",
     border: `1px solid ${COLORS.BLACK_10}`,
-    borderRadius: "4px",
-    padding: "10px",
-    fontWeight: 500,
+    borderRadius: RADIUS.PILL,
+    boxShadow: SHADOWS.XS,
+    transition: TRANSITIONS.BASE,
+    color: COLORS.BLACK,
+    padding: "12px 16px",
+    fontWeight: 600,
     width: "100%",
     textDecoration: "none",
     ":hover": {
-        backgroundColor: COLORS.PRIMARY_5,
+        backgroundColor: COLORS.BLACK_2,
+        borderColor: COLORS.BLACK_40,
         cursor: "pointer"
     }
 })) as typeof Box;

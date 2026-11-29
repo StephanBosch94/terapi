@@ -1,11 +1,11 @@
 import { experimental_sx as sx, styled } from "@mui/system";
-import { COLORS } from "./constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "./constants/ColorsConstatnts";
 import ButtonUnstyled from '@mui/base/ButtonUnstyled';
 
 export const ListItem = styled(ButtonUnstyled)(() => sx({
   backgroundColor: COLORS.WHITE,
   color: COLORS.BLACK,
-  borderRadius: "4px",
+  borderRadius: RADIUS.MD,
   padding: "12px 16px",
   display: "flex",
   border: `1px solid ${COLORS.BLACK_10}`,

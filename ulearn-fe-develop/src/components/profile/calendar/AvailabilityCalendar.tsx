@@ -7,7 +7,7 @@ import LeftIcon from 'assets/arrow-left.svg';
 import InfoIcon from 'assets/info.svg';
 import RightIcon from 'assets/arrow-right.svg';
 import React, { useEffect, useState, useMemo, createContext, memo, useCallback, useContext } from "react";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
 import { PublicCalendarEventsResponse, selectPublicCalendarEvents } from "core/redux/calendarSlice";
 import { setPublicCalendarEvents, selectGetPublicCalendarEventsStatus } from "core/redux/calendarSlice";
@@ -213,7 +213,7 @@ const TooltipBoxStyled = styled(Box)(() => sx({
     padding: "8px",
     background: COLORS.WHITE,
     boxShadow: `2px 3px 6px rgba(0, 0, 0, 0.15), -1px -1px 6px rgba(0, 0, 0, 0.08)`,
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     zIndex: 50
 })) as typeof Box;
 

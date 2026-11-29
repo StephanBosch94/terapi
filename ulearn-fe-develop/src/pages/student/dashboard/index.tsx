@@ -6,7 +6,7 @@ import { TRANSLATION_KEYS } from "core/constants/translationConstants";
 import { contextFactoryCreate, useAppDispatch, useAppSelector } from "core/redux/reduxHooks";
 import Navbar, { NavbarSourceEnum } from "components/navbar/Navbar";
 import CupIcon from "assets/emoji/cup.svg";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import Body1Styled from "components/styles/typography/Body1Styled";
 import H3Styled from "components/styles/typography/H3Styled";;
 import { useTranslation } from "components/core/TranslationProvider";
@@ -16,7 +16,7 @@ import { PrimaryButtonRectangle } from "components/styles/PrimaryButtonRectangle
 import InfoIcon from "assets/info.svg";
 import { ModalBoxStyled } from "components/styles/boxes/ModalBoxStyled";
 import { TabsBoxStyled } from "components/styles/boxes/TabsBoxStyled";
-import { TabItemButtonStyled } from "components/styles/TabItemButtonStyled";
+import { TabItemButtonStyled, segmentedTabSx } from "components/styles/TabItemButtonStyled";
 import { DashboardBoxStyled } from "components/styles/boxes/DashboardBoxStyled";
 import { CloseIconButton } from "components/styles/CloseIconModalStyled";
 import Tooltip from "components/styles/Tooltip";
@@ -73,7 +73,7 @@ const GoalContentBox = styled(Box)(() => sx({
     flexDirection: "row",
     justifyItems: "space-between",
     gap: "8px",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     height: "100%",
 })) as typeof Box;
 
@@ -98,7 +98,7 @@ const StatisticsContentBox = styled(Box)(() => sx({
     flexDirection: "row",
     border: `1px solid ${COLORS.BLACK_10}`,
     height: "100%",
-    borderRadius: "4px"
+    borderRadius: RADIUS.MD
 })) as typeof Box;
 
 const StatisticsContentColumnBox = styled(Box)(() => sx({
@@ -559,11 +559,7 @@ const Navigation = () => {
         <TabsBoxStyled>
             {Tabs.map((x, idx) => (
                 <TabItemButtonStyled key={idx} onClick={() => setCurrentTab(x.type)}
-                    sx={{
-                        backgroundColor: currentTab === x.type ? COLORS.PRIMARY : "transparent",
-                        color: currentTab === x.type ? COLORS.WHITE : COLORS.BLACK,
-                        ":hover": { backgroundColor: currentTab === x.type ? COLORS.PRIMARY : COLORS.PRIMARY_10, color: currentTab === x.type ? COLORS.WHITE : COLORS.BLACK }
-                    }}>
+                    sx={segmentedTabSx(currentTab === x.type)}>
                     {t(x.translationKey)}
                 </TabItemButtonStyled>
             ))}

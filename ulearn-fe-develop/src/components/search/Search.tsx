@@ -10,7 +10,7 @@ import { LoadingStatusEnum } from "core/constants/enums/LoadingStatusEnum";
 import { useRouter } from "next/router";
 import routes from "routes/routes";
 import { UserSearchQueryType, UserSearchQueryParsed, SpecializationType } from "core/services/Types/AppTypes";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS, SHADOWS, TRANSITIONS } from "components/styles/constants/ColorsConstatnts";
 import MenuCustom from "components/menu/Menu";
 import ErrorLarge from "components/core/error/ErrorLarge";
 import { UIContext } from "components/core/UIContextProvider";
@@ -107,7 +107,10 @@ type ScrollableType = {
 }
 
 const SearchControllersBoxStyled = styled(Box)<ScrollableType>(({ scrolled: isScrolled, isdesktop }) => sx({
-    backgroundColor: isScrolled === "true" && isdesktop === "true" ? COLORS.PRIMARY : "inherit",
+    backgroundColor: isScrolled === "true" && isdesktop === "true" ? "rgba(255,255,255,0.82)" : "inherit",
+    backdropFilter: isScrolled === "true" && isdesktop === "true" ? "saturate(180%) blur(16px)" : "none",
+    borderBottom: isScrolled === "true" && isdesktop === "true" ? `1px solid ${COLORS.BLACK_10}` : "1px solid transparent",
+    borderRadius: isScrolled === "true" && isdesktop === "true" ? `0 0 ${RADIUS.LG} ${RADIUS.LG}` : 0,
     padding: isScrolled === "true" && isdesktop === "true" ? "12px" : 0,
     display: "flex",
     flexFlow: "column noWrap",
@@ -121,7 +124,7 @@ const TitleDektopBoxStyled = styled(Box)<ScrollableType>(({ scrolled: isScrolled
     display: "inline-flex",
     alignItems: "center",
     gap: "12px",
-    color: isScrolled === "true" && isdesktop === "true" ? COLORS.WHITE : COLORS.BLACK,
+    color: COLORS.BLACK,
     "svg": {
         transform: "scale(2.5)",
         margin: "auto 8px"
@@ -131,31 +134,45 @@ const TitleDektopBoxStyled = styled(Box)<ScrollableType>(({ scrolled: isScrolled
 const SearchControllersInnerBoxStyled = styled(Box)(() => sx({
     display: "flex",
     flexFlow: { xs: "column noWrap", md: "row noWrap" },
-    backgroundColor: COLORS.PRIMARY,
-    borderRadius: "4px",
-    padding: "8px",
+    backgroundColor: COLORS.WHITE,
+    border: `1px solid ${COLORS.BLACK_10}`,
+    boxShadow: SHADOWS.MD,
+    borderRadius: { xs: RADIUS.LG, md: RADIUS.PILL },
+    padding: "6px",
     fontSize: "1rem",
-    gap: "8px",
+    gap: { xs: "4px", md: "0px" },
     position: "sticky",
     top: "80px",
     zIndex: "1000"
 })) as typeof Box;
 
 const InputBoxStyled = styled(Box)(() => sx({
-    backgroundColor: COLORS.WHITE,
-    height: "40px",
+    backgroundColor: "transparent",
+    height: "48px",
     border: "none",
-    borderRadius: "4px",
-    padding: "8px 12px 8px 16px",
+    borderRadius: { xs: RADIUS.MD, md: RADIUS.PILL },
+    padding: "8px 16px 8px 20px",
+    transition: "background-color 160ms",
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
-    fontSize: "0.875rem",
-    fontWeight: 400,
+    fontSize: "0.9375rem",
+    fontWeight: 500,
     width: "100%",
+    position: "relative",
     ":hover": {
         cursor: "pointer",
-        backgroundColor: COLORS.PRIMARY_5
+        backgroundColor: COLORS.BLACK_5
+    },
+    "& + &::before": {
+        content: '""',
+        display: { xs: "none", md: "block" },
+        position: "absolute",
+        left: 0,
+        top: "12px",
+        bottom: "12px",
+        width: "1px",
+        backgroundColor: COLORS.BLACK_10
     },
     "fieldset": {
         border: "none",
@@ -177,9 +194,9 @@ const MuiSliderBox = styled(Box)(() => sx({
 
 const BadgeBoxStyled = styled(Box)(() => sx({
     backgroundColor: COLORS.PRIMARY,
-    borderRadius: "4px",
+    borderRadius: RADIUS.PILL,
     color: COLORS.WHITE,
-    padding: "4px 6px",
+    padding: "2px 8px",
     ":hover": {
         backgroundColor: COLORS.PRIMARY_HOVER,
         color: COLORS.WHITE,
@@ -206,9 +223,10 @@ const SliderStyled = styled(Slider)(() => sx({
         height: "20px",
         width: "20px",
         backgroundColor: COLORS.WHITE,
-        border: `1px solid ${COLORS.PRIMARY}`,
+        border: `2px solid ${COLORS.PRIMARY}`,
+        boxShadow: SHADOWS.SM,
         '&:focus, &:hover, &.Mui-active': {
-            boxShadow: "none"
+            boxShadow: SHADOWS.FOCUS
         }
     },
     '& .MuiSlider-track': {
@@ -242,13 +260,19 @@ const MainBoxStyled = styled(Box)(() => sx({
 
 const SearchResultsBoxStyled = styled(Box)(() => sx({
     border: `1px solid ${COLORS.BLACK_10}`,
-    borderRadius: "4px",
+    borderRadius: RADIUS.LG,
+    boxShadow: SHADOWS.XS,
     width: "100%",
+    transition: TRANSITIONS.BASE,
+    ":hover": {
+        borderColor: COLORS.PRIMARY_20,
+        boxShadow: SHADOWS.MD
+    }
 
 })) as typeof Box;
 
 const SkeletonItemStyled = styled(Skeleton)(() => sx({
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
 })) as typeof Skeleton;
 
 const TitleMobileBoxStyled = styled(Box)(() => sx({

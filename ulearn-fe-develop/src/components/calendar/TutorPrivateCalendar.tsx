@@ -12,7 +12,7 @@ import EmptyCalendarIcon from "assets/empty_calendar.svg";
 import CalendarIcon from "assets/calendar.svg";
 import moment from 'moment';
 import { createContext, useCallback, useEffect, useContext, useState, useRef } from "react";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import { contextFactoryCreate, useAppSelector } from "core/redux/reduxHooks";
 import { PrivateCalendarEventsResponse, PrivateCalendarRecurrentTimeslotType, PrivateCalendarReservationType, PrivateCalendarTimeslotType, selectGetPrivateCalendarEventsStatus, selectPrivateCalendarStatistics, selectPrivateCalendarStatisticsStatus } from "core/redux/calendarSlice";
 import { useTranslation } from "components/core/TranslationProvider";
@@ -64,7 +64,7 @@ const CalendarDektopBoxStyled = styled(Box)({
     padding: "16px 6px 16px 16px",
     gap: "24px",
     border: `1px solid ${COLORS.BLACK_10}`,
-    borderRadius: "4px"
+    borderRadius: RADIUS.MD
 }) as typeof Box;
 
 const CalendarMobileBoxStyled = styled(Box)(() => sx({
@@ -74,7 +74,7 @@ const CalendarMobileBoxStyled = styled(Box)(() => sx({
     flexFlow: "column noWrap",
     overflow: "auto",
     position: "relative",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     gap: { xs: "0", md: "8px" }
 })) as typeof Box;
 
@@ -141,7 +141,7 @@ const EventDateHeaderBox = styled(Box)(() => sx({
 
 const NewAvailabilityTextButtonStyled = styled(PrimaryButton)({
     width: "auto",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     display: "inline-flex",
     gap: "8px",
     padding: "6px 12px !important"
@@ -150,7 +150,7 @@ const NewAvailabilityTextButtonStyled = styled(PrimaryButton)({
 const TodayButtonStyled = styled(Button)({
     display: "inline-flex",
     padding: "6px 12px",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     border: `1px solid ${COLORS.BLACK_10}`,
     color: COLORS.BLACK,
     ":hover": {
@@ -162,7 +162,7 @@ const TodayButtonStyled = styled(Button)({
 const EventDotsIconBox = styled(Box)({
     border: `1px solid ${COLORS.PRIMARY}`,
     padding: "4px",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     alignItems: "center",
     display: "flex",
     color: COLORS.PRIMARY,

@@ -1,6 +1,6 @@
 import { styled } from "@mui/material/styles";
 import RadioButton from "components/styles/RadioButton";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import { COMMON_CONSTANTS } from "core/constants/commonConstants";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
 import { PackageType, selectPackageType, setPackageType } from "core/redux/availabilityCalendarSlice";
@@ -26,7 +26,7 @@ const RightPanelPackageBoxStyled = styled(Box)({
     padding: "8px",
     gap: "8px",
     border: `1px solid ${COLORS.BLACK_10}`,
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     ":hover": {
         cursor: "pointer",
         border: `1px solid ${COLORS.PRIMARY}`,

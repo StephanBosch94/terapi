@@ -13,7 +13,7 @@ import routes from "routes/routes";
 import NoResultsFoundWithContext from "./styles/NoResultsFound";
 import { selectMatchingTutors, selectMatchingTutorsStatus, setMatchingTutors } from "core/redux/userRecommendationSlice";
 import { COMMON_CONSTANTS } from "core/constants/commonConstants";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import CircularProgressCustom from "components/styles/CircularProgressStyled";
 
 const BoxContainer = styled(Box)(() => sx({
@@ -43,7 +43,7 @@ const MatchingTutorsEmptyBoxStyled = styled(Box)(() => sx({
     width:"100%",
     border: `1px solid ${COLORS.BLACK_10}`,
     height: "100%",
-    borderRadius: "4px"
+    borderRadius: RADIUS.MD
     
 })) as typeof Box;
 

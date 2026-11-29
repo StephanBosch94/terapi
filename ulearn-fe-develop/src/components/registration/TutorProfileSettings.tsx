@@ -8,7 +8,7 @@ import MoneyIcon from "assets/emoji/money.svg";
 import H4Styled from "components/styles/typography/H4Styled";
 import PStyled from "components/styles/typography/PStyled";
 import H2Styled from "components/styles/typography/H2Styled";
-import { getColor, COLORS } from "components/styles/constants/ColorsConstatnts";
+import { getColor, COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
 import { PrimaryButton } from "components/styles/PrimaryButton";
 import { useTranslation } from "components/core/TranslationProvider";
@@ -93,7 +93,7 @@ import { snackbarConstants } from "components/core/Snackbar";
 import InputFieldLabel from "components/form/InputFieldLabel";
 import TextField from "components/form/TextField";
 import RegistrationStepBoxStyled from "components/styles/boxes/RegistrationStepBoxStyled";
-import { TabItemButtonStyled } from "components/styles/TabItemButtonStyled";
+import { TabItemButtonStyled, segmentedTabSx } from "components/styles/TabItemButtonStyled";
 import { UIContext } from "components/core/UIContextProvider";
 import { getEmbededId, getYoutubeVideoUrlFromQuery } from "core/services/Utils/youtubeUtil";
 import { TextFieldStyled } from "components/styles/TextFieldStyled";
@@ -214,7 +214,7 @@ const TextBoxStyled = styled(Box)(() => sx({
         p: "12px",
         minHeight: "320px",
         resize: "none",
-        borderRadius: "4px",
+        borderRadius: RADIUS.MD,
     }
 })) as typeof Box;
 
@@ -247,7 +247,7 @@ const PricingBoxStyled = styled(Box)(() => sx({
         fontSize: "3rem",
         minHeight: "40px",
         resize: "none",
-        borderRadius: "4px",
+        borderRadius: RADIUS.MD,
     },
     "textarea::placeholder": {
         color: COLORS.BLACK_10
@@ -262,7 +262,7 @@ const InsertFileBoxStyled = styled(Box)(() => sx({
     justifyContent: "center",
     height: "256px",
     gap: "24px",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     position: "relative"
 })) as typeof Box;
 
@@ -306,7 +306,7 @@ const PriceBoxingStyled = styled(Box)(() => sx({
     width: "100%",
     backgroundColor: COLORS.PRIMARY_10,
     padding: "20px",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     display: "flex",
     flexDirection: "column",
     gap: "8px",
@@ -362,7 +362,7 @@ const InputBoxStyled = styled(Box)(() => sx({
     width: "100%",
     background: COLORS.WHITE,
     border: `1px solid ${(COLORS.BLACK_10)}`,
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     boxSizing: "border-box",
     padding: "10px 14px",
     fontWeight: 400,
@@ -431,7 +431,7 @@ const NotificationSettingBoxStyled = styled(Box)(() => sx({
     alignItems: "flex-start",
     border: `1px solid ${COLORS.BLACK_10}`,
     padding: "12px 16px",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     ":hover": { cursor: "pointer" }
 })) as typeof Box;
 
@@ -1082,7 +1082,7 @@ const RemoveLanguageLevel = ({ idx, onClick }: { idx: number, onClick: (idx: num
                 alignItems: "center",
                 justifyContent: "center",
                 padding: "14px",
-                borderRadius: "4px",
+                borderRadius: RADIUS.MD,
                 backgroundColor: getColor(COLORS.RED, 0.1),
                 color: COLORS.RED,
                 ":hover": {
@@ -1107,7 +1107,7 @@ const AddLanguageLevel = ({ onClick }: { onClick: () => void }) => {
                 alignItems: "center",
                 justifyContent: "center",
                 padding: "14px",
-                borderRadius: "4px",
+                borderRadius: RADIUS.MD,
                 backgroundColor: COLORS.PRIMARY_10,
                 color: COLORS.PRIMARY,
                 ":hover": {
@@ -2067,11 +2067,7 @@ const SettingsControllers = () => {
                     <TabItemButtonStyled
                         key={idx}
                         onClick={() => handleSetStep(x)}
-                        sx={{
-                            backgroundColor: currentStep === x.type ? COLORS.PRIMARY : "transparent",
-                            color: currentStep === x.type ? COLORS.WHITE : COLORS.BLACK,
-                            ":hover": { backgroundColor: currentStep === x.type ? COLORS.PRIMARY : COLORS.PRIMARY_10, color: currentStep === x.type ? COLORS.WHITE : COLORS.BLACK }
-                        }}>
+                        sx={segmentedTabSx(currentStep === x.type)}>
                         {t(x.titleKey)}
                     </TabItemButtonStyled>
                 ))}

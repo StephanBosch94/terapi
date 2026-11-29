@@ -11,7 +11,7 @@ import { selectDefaultCouponInfo, setDefaultCouponInfo } from "core/redux/reserv
 import { getStorage } from "core/services/Core/StorageService";
 import { cacheConstants } from "core/constants/cacheConstants";
 import { styled, experimental_sx as sx } from "@mui/material/styles";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import { PrimaryButtonRectangle } from "components/styles/PrimaryButtonRectangle";
 import H2Styled from "components/styles/typography/H2Styled";
 import H5Styled from "components/styles/typography/H5Styled";
@@ -31,7 +31,7 @@ const CopyBoxStyled = styled(Box)(() => sx({
     flexFlow: "row noWrap",
     gap: "12px",
     backgroundColor: COLORS.PRIMARY_10,
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     border: `1px dashed ${COLORS.PRIMARY}`,
     padding: { xs: "6px", md: "8px" },
     margin: "0 auto"

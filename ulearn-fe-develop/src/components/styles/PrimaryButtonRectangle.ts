@@ -1,19 +1,12 @@
 import Button from "@mui/material/Button";
 import { experimental_sx as sx, styled } from "@mui/system";
-import { COLORS } from "./constants/ColorsConstatnts";
+import { RADIUS } from "./constants/ColorsConstatnts";
+import { primaryRecipe, SIZES } from "./buttonBase";
 
 export const PrimaryButtonRectangle = styled(Button)(() => sx({
-  background: COLORS.PRIMARY,
-  borderRadius: "4px",
-  fontWeight: 500,
-  fontSize: "0.875rem",
-  lineHeight: "1.25rem",
-  color: COLORS.WHITE,
-  padding: "12px 24px",
+  ...primaryRecipe,
+  ...SIZES.LG,
+  borderRadius: RADIUS.MD,
   display: "inline-flex",
-  alignItems: "center",
-  ':hover': {
-    backgroundColor: COLORS.PRIMARY_HOVER,
-    cursor: "pointer"
-  }
+  alignItems: "center"
 })) as typeof Button;

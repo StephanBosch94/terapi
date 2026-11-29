@@ -5,7 +5,7 @@ import PStyled from "components/styles/typography/PStyled";
 import Image from 'next/image';
 import Box from "@mui/material/Box";
 import { LOADING_IMAGES } from "core/constants/loadingImagesConstants";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, GRADIENTS, RADIUS, SHADOWS } from "components/styles/constants/ColorsConstatnts";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
 import AppLogo from "assets/app_logo_business_horizontal.svg";
 import CheckIcon from "assets/check-circle-fill.svg";
@@ -18,15 +18,18 @@ import H2Styled from "components/styles/typography/H2Styled";
 
 
 const BackgroundBoxStyled = styled(Box)(() => sx({
-    padding: "60px 0px"
+    padding: { xs: "32px 0px", md: "56px 0px" }
 })) as typeof Box;
 
 const StyledIcon = styled(Box)(() => sx({
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
+    flex: "0 0 auto",
     svg: {
-        color: COLORS.WHITE
+        color: COLORS.LIME,
+        width: "22px",
+        height: "22px"
     }
 })) as typeof Box;
 
@@ -34,11 +37,27 @@ const BusinessBenefitsBoxStyled = styled(Box)(() => sx({
     display: "flex",
     flexFlow: { xs: "column noWrap", md: "row noWrap" },
     alignItems: "center",
-    padding: { xs: "24px", md: "56px" },
-    borderRadius: "8px",
+    position: "relative",
+    overflow: "hidden",
+    padding: { xs: "32px 24px", md: "72px" },
+    borderRadius: RADIUS.XL,
     height: "100%",
-    gap: { xs: "32px", md: "0px" },
-    backgroundColor: COLORS.PRIMARY,
+    gap: { xs: "32px", md: "48px" },
+    background: GRADIENTS.DARK_SECTION,
+    boxShadow: SHADOWS.LG,
+    "::before": {
+        content: '""',
+        position: "absolute",
+        inset: 0,
+        pointerEvents: "none",
+        backgroundImage: "linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)",
+        backgroundSize: "48px 48px",
+        maskImage: "linear-gradient(to left, black, transparent 70%)",
+        WebkitMaskImage: "linear-gradient(to left, black, transparent 70%)"
+    },
+    "> *": {
+        position: "relative"
+    }
 })) as typeof Box;
 
 
@@ -50,10 +69,10 @@ const StyledLogoIcon = styled(Box)(() => sx({
 
 const BenefitBoxStyled = styled(Box)(() => sx({
     display: "flex",
-    gap: "8px",
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "center"
+    justifyContent: "center",
+    gap: "12px"
 })) as typeof Box;
 
 const BenefitsBoxStyled = styled(Box)(() => sx({
@@ -85,7 +104,10 @@ const ImageBoxStyled = styled(Box)(() => sx({
     width: "100%",
     ".image": {
         width: { md: "80%", xs: "100%" },
-        height: "auto"
+        height: "auto",
+        borderRadius: RADIUS.LG,
+        boxShadow: "0 24px 64px -16px rgba(0,0,0,0.5)",
+        border: "1px solid rgba(255,255,255,0.12)"
     }
 })) as typeof Box;
 
@@ -110,15 +132,15 @@ const Business = () => {
                             <BenefitsBoxStyled>
                                 <BenefitBoxStyled>
                                     <StyledIcon><CheckIcon /></StyledIcon>
-                                    <PStyled sx={{ color: COLORS.WHITE }}>{t(TRANSLATION_KEYS.COMPANY_BUSINESS_ITEM.FIRST_BENEFIT)}</PStyled>
+                                    <PStyled sx={{ color: "rgba(255,255,255,0.86)" }}>{t(TRANSLATION_KEYS.COMPANY_BUSINESS_ITEM.FIRST_BENEFIT)}</PStyled>
                                 </BenefitBoxStyled>
                                 <BenefitBoxStyled>
                                     <StyledIcon><CheckIcon /></StyledIcon>
-                                    <PStyled sx={{ color: COLORS.WHITE }}>{t(TRANSLATION_KEYS.COMPANY_BUSINESS_ITEM.SECOND_BENEFIT)}</PStyled>
+                                    <PStyled sx={{ color: "rgba(255,255,255,0.86)" }}>{t(TRANSLATION_KEYS.COMPANY_BUSINESS_ITEM.SECOND_BENEFIT)}</PStyled>
                                 </BenefitBoxStyled>
                                 <BenefitBoxStyled>
                                     <StyledIcon><CheckIcon /></StyledIcon>
-                                    <PStyled sx={{ color: COLORS.WHITE }}>{t(TRANSLATION_KEYS.COMPANY_BUSINESS_ITEM.THIRD_BENEFIT)}</PStyled>
+                                    <PStyled sx={{ color: "rgba(255,255,255,0.86)" }}>{t(TRANSLATION_KEYS.COMPANY_BUSINESS_ITEM.THIRD_BENEFIT)}</PStyled>
                                 </BenefitBoxStyled>
                             </BenefitsBoxStyled>
                             <Box sx={{ display: "inline-block" }}>

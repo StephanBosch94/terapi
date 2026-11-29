@@ -5,7 +5,7 @@ import Reservations, { ReservationTranslationKeys } from "components/profile/Res
 import { ReservationTimeEnum } from "core/constants/enums/ReservationTimeEnum";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
 import { contextFactoryCreate, useAppDispatch, useAppSelector } from "core/redux/reduxHooks";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import { PrimaryButtonRectangle } from "components/styles/PrimaryButtonRectangle";
 import { setStudents, selectMyStudents, selectMyStudentsStatus, setUserInfo, selectUserInfo, selectUserInfoStatus, UserInfoResponse, selectShortUserInfo } from "core/redux/userSlice";
 import { useTranslation } from "components/core/TranslationProvider";
@@ -15,7 +15,7 @@ import H3Styled from "components/styles/typography/H3Styled";;
 import UserReview from "components/profile/reviews/Review";
 import StarIconFilled from "assets/star-filled.svg";
 import { TabsBoxStyled } from "components/styles/boxes/TabsBoxStyled";
-import { TabItemButtonStyled } from "components/styles/TabItemButtonStyled";
+import { TabItemButtonStyled, segmentedTabSx } from "components/styles/TabItemButtonStyled";
 import { DashboardBoxStyled } from "components/styles/boxes/DashboardBoxStyled";
 import Calendar from "components/calendar/TutorPrivateCalendar";
 import { UIContext, ViewScreenType } from "components/core/UIContextProvider";
@@ -67,7 +67,7 @@ const ReviewsBox = styled(Box)(() => sx({
     display: "flex",
     flexDirection: "column",
     gap: "8px",
-    borderRadius: "4px"
+    borderRadius: RADIUS.MD
 })) as typeof Box;
 
 const IconStyledBoxPrimary = styled(Box)(() => sx({
@@ -503,11 +503,7 @@ const Navigation = ({ }) => {
                     <TabItemButtonStyled
                         key={idx}
                         onClick={() => setCurrentTab(x.type)}
-                        sx={{
-                            backgroundColor: currentTab === x.type ? COLORS.PRIMARY : "transparent",
-                            color: currentTab === x.type ? COLORS.WHITE : COLORS.BLACK,
-                            ":hover": { backgroundColor: currentTab === x.type ? COLORS.PRIMARY : COLORS.PRIMARY_10, color: currentTab === x.type ? COLORS.WHITE : COLORS.BLACK }
-                        }}>
+                        sx={segmentedTabSx(currentTab === x.type)}>
                         {t(x.translationKey)}
                     </TabItemButtonStyled>
                 ))}

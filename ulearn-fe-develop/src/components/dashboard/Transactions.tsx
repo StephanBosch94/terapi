@@ -10,7 +10,7 @@ import { useTranslation } from "components/core/TranslationProvider";
 import ErrorLarge from "components/core/error/ErrorLarge";
 import CircularProgressCustom from "components/styles/CircularProgressStyled";
 import { TertiaryButton } from "components/styles/TertiaryButton";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import Body1Styled from "components/styles/typography/Body1Styled";
 import H5Styled from "components/styles/typography/H5Styled";
 import { LoadingStatusEnum } from "core/constants/enums/LoadingStatusEnum";
@@ -48,7 +48,7 @@ import { isTimeToFeatchMore } from "core/services/Utils/infiniteScrollUtil";
 
 const TransactionBoxStyled = styled(Box)({
     width: "100%",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     display: "flex",
     height: "75vh",
     gap: "24px",
@@ -124,7 +124,7 @@ const EmptyTransationsContentStyled = styled(Box)({
     justifyContent: "center",
     border: `1px solid ${COLORS.BLACK_10}`,
     padding: "80px 0px",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     flexFlow: "column noWrap",
     height: "100%",
     alignContent: "center"

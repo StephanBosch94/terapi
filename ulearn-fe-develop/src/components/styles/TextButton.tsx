@@ -6,11 +6,13 @@ import { COLORS } from "./constants/ColorsConstatnts";
 export const TextButtonStyled = styled(Button)(() => sx({
   color: COLORS.PRIMARY,
   padding: "10px 0px",
-  backgroundColor: COLORS.WHITE,
+  backgroundColor: "transparent",
+  fontWeight: 600,
   fontSize: "0.875rem",
   ':hover': {
     textDecoration: "underline",
-    backgroundColor: COLORS.WHITE,
+    backgroundColor: "transparent",
+    textUnderlineOffset: "4px",
   }
 })) as typeof Button;
 

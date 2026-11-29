@@ -24,8 +24,8 @@ export default function Document() {
                         #initial-loading-screen .spinner {
                             width: 50px;
                             height: 50px;
-                            border: 4px solid rgba(114,100,214,0.1);
-                            border-top-color: rgb(114,100,214);
+                            border: 4px solid rgba(91,72,232,0.12);
+                            border-top-color: rgb(91,72,232);
                             border-radius: 50%;
                             animation: spin 1s linear infinite;
                         }
@@ -34,7 +34,7 @@ export default function Document() {
                         }
                         #initial-loading-screen .message {
                             margin-top: 24px;
-                            color: rgb(36,41,51);
+                            color: rgb(16,18,35);
                             text-align: center;
                             max-width: 400px;
                             padding: 0 20px;

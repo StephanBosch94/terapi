@@ -7,22 +7,34 @@ import { ThemeProvider } from "@mui/material/styles";
 import React, { useEffect, useState } from "react";
 import Snackbar from 'components/core/Snackbar';
 import CssBaseline from '@mui/material/CssBaseline';
-import { Inter } from "next/font/google";
+import { Inter, Inter_Tight } from "next/font/google";
 import TagManager from "react-gtm-module";
 import { isProd } from 'core/services/Utils/urlUtil';
 
 const inter = Inter({
-    subsets: ['latin', 'cyrillic'],
+    subsets: ['latin', 'latin-ext', 'cyrillic'],
     weight: ['400', '500', '600', '700', '800'],
-    style: ['normal']
+    style: ['normal'],
+    variable: '--font-body',
+    display: 'swap'
 })
+
+const interTight = Inter_Tight({
+    subsets: ['latin', 'latin-ext', 'cyrillic'],
+    weight: ['500', '600', '700', '800'],
+    style: ['normal'],
+    variable: '--font-display',
+    display: 'swap'
+})
+
+const fontClassNames = `${inter.className} ${inter.variable} ${interTight.variable}`;
 
 const MyApp = ({ Component, pageProps, router }: AppProps) => {
     const [isMounted, setIsMounted] = useState(false);
 
     useEffect(() => {
         setIsMounted(true);
-        document.body.className = inter.className; // workaround for modals
+        document.body.className = fontClassNames; // workaround for modals
     }, []);
 
     useEffect(() => {
@@ -66,7 +78,7 @@ const MyApp = ({ Component, pageProps, router }: AppProps) => {
     }, [router, isMounted]);
 
     return (
-        <main className={inter.className}>
+        <main className={fontClassNames}>
             <ThemeProvider theme={appTheme}>
                 <Provider store={store}>
                     <Snackbar>

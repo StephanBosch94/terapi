@@ -1,5 +1,5 @@
 import { styled } from "@mui/material/styles";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import { ClassDurationEnum } from "core/constants/enums/ClassDurationEnum";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
 import { selectDuration, setDuration } from "core/redux/availabilityCalendarSlice";
@@ -15,7 +15,7 @@ const ClassDurationInnerBoxStyled = styled(Box)({
     width: "100%",
     padding: "4px 0 4px 0",
     color: COLORS.BLACK,
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
 }) as typeof Box;
 
 const ClassDurationTypograpgyStyled = styled(Typography)({
@@ -30,7 +30,7 @@ const RightPanelDurationBoxStyled = styled(Box)({
     padding: "8px",
     gap: "4px",
     border: `1px solid ${COLORS.BLACK_10}`,
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     ".active": {
         backgroundColor: COLORS.PRIMARY,
         color: COLORS.WHITE

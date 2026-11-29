@@ -1,5 +1,5 @@
 import { styled, experimental_sx as sx } from "@mui/material/styles";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS, SHADOWS, TRANSITIONS } from "components/styles/constants/ColorsConstatnts";
 import React from "react";
 import H2Styled from "components/styles/typography/H2Styled";
 import { useTranslation } from "components/core/TranslationProvider";
@@ -14,28 +14,49 @@ import { AnimatedContainer } from "components/styles/AnimatedContainerStyled";
 
 const BackgroundBoxStyled = styled(Box)(() => sx({
     backgroundColor: COLORS.WHITE,
-    padding: "60px 0px"
+    padding: { xs: "64px 0px", md: "112px 0px" }
+})) as typeof Box;
+
+const BenefitCardStyled = styled(Box)(() => sx({
+    height: "100%",
+    display: "flex",
+    flexDirection: "column",
+    gap: "20px",
+    padding: { xs: "24px", md: "28px" },
+    borderRadius: RADIUS.LG,
+    backgroundColor: COLORS.WHITE,
+    border: `1px solid ${COLORS.BLACK_10}`,
+    boxShadow: SHADOWS.XS,
+    transition: TRANSITIONS.BASE,
+    ":hover": {
+        transform: "translateY(-4px)",
+        boxShadow: SHADOWS.MD,
+        borderColor: COLORS.PRIMARY_20
+    }
 })) as typeof Box;
 
 const CardBoxStyled = styled(Box)(() => sx({
-    display: "inline-block",
-    backgroundColor: COLORS.WHITE,
-    padding: "8px 9px 4px 9px",
-    border: `1px solid ${COLORS.BLACK_10}`,
-    borderRadius: "4px",
-    margin: "16px 0px"
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    width: "52px",
+    height: "52px",
+    backgroundColor: COLORS.PRIMARY_10,
+    border: `1px solid ${COLORS.PRIMARY_20}`,
+    borderRadius: RADIUS.MD
 })) as typeof Box;
 
 const BenefitContentBox = styled(Box)(() => sx({
     display: "flex",
     flexDirection: "column",
-    gap: "4px"
+    gap: "8px"
 })) as typeof Box;
 
 const BenefitTitleBox = styled(Box)(() => sx({
     display: "flex",
     flexDirection: "column",
-    gap: "16px"
+    gap: "16px",
+    maxWidth: "720px"
 })) as typeof Box;
 
 
@@ -48,20 +69,22 @@ const Benefits = ({ benefits, bgColor, heading }: { benefits: BenefitType[], bgC
                     <Grid item xs={12}>
                         <BenefitTitleBox>
                             <H2Styled>{t(heading.titleKey)}</H2Styled>
-                            <PStyled>{t(heading.descriptionKey)}</PStyled>
+                            <PStyled sx={{ fontSize: "1.125rem" }}>{t(heading.descriptionKey)}</PStyled>
                         </BenefitTitleBox>
                     </Grid>
                     <Grid item xs={12}>
-                        <Grid container spacing={4}>
+                        <Grid container spacing={2.5}>
                             {benefits.map((benefit, idx) =>
                                 <Grid item xs={12} md={6} lg={3} key={idx}>
-                                    <CardBoxStyled>
-                                        <Image src={benefit.imgPath} height={28} width={28} alt={benefit.altText} quality={75}/>
-                                    </CardBoxStyled>
-                                    <BenefitContentBox>
-                                        <H5Styled>{t(benefit.nameKey)}</H5Styled>
-                                        <Body1Styled sx={{}}>{t(benefit.descriptionKey)}</Body1Styled>
-                                    </BenefitContentBox>
+                                    <BenefitCardStyled>
+                                        <CardBoxStyled>
+                                            <Image src={benefit.imgPath} height={26} width={26} alt={benefit.altText} quality={75}/>
+                                        </CardBoxStyled>
+                                        <BenefitContentBox>
+                                            <H5Styled sx={{ fontSize: "1.125rem" }}>{t(benefit.nameKey)}</H5Styled>
+                                            <Body1Styled sx={{ fontSize: "0.9375rem" }}>{t(benefit.descriptionKey)}</Body1Styled>
+                                        </BenefitContentBox>
+                                    </BenefitCardStyled>
                                 </Grid>
                             )}
                         </Grid>

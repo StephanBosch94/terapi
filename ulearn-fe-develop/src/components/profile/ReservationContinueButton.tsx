@@ -6,12 +6,13 @@ import Typography from "@mui/material/Typography";
 import ArrowIcon from "assets/arrow-right.svg";
 import { UIContext } from "components/core/UIContextProvider";
 import { useContext } from "react";
+import { RADIUS } from "components/styles/constants/ColorsConstatnts";
 
 const ContinueButtonStyled = styled(PrimaryButton)(() => sx({
     display: "inline-flex",
     gap: { xs: "4px", md: "6px" },
     alignContent: "center",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     padding: { xs: "8px 16px", md: "12px 24px" }
 })) as typeof PrimaryButton;
 

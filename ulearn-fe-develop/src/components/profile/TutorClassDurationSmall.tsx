@@ -1,5 +1,5 @@
 import { styled } from "@mui/material/styles";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import { ClassDurationEnum } from "core/constants/enums/ClassDurationEnum";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
 import { selectDuration, setDuration } from "core/redux/availabilityCalendarSlice";
@@ -14,7 +14,7 @@ const ClassDurationBaseBox = styled(Box)({
     justifyContent: "center",
     width: "100%",
     padding: "4px 8px",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     minWidth: "70px"
 }) as typeof Box;
 
@@ -23,7 +23,7 @@ const ClassDurationActiveBoxStyled = styled(ClassDurationBaseBox)({
     justifyContent: "center",
     width: "100%",
     padding: "4px 8px",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     backgroundColor: COLORS.PRIMARY,
     color: COLORS.WHITE,
     minWidth: "70px"
@@ -34,7 +34,7 @@ const ClassDurationInnerBoxStyled = styled(Box)({
     justifyContent: "center",
     width: "100%",
     padding: "4px 8px",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     minWidth: "70px",
     ":hover": {
         cursor: "pointer",
@@ -52,7 +52,7 @@ const OuterBoxStyled = styled(Box)({
     justifyContent: "center",
     padding: "8px",
     gap: "4px",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     backgroundColor: COLORS.WHITE,
     border: `1px solid ${COLORS.BLACK_10}`
 }) as typeof Box;

@@ -3,7 +3,7 @@ import { useTranslation } from "components/core/TranslationProvider";
 import ImageEditorProvider, { useImageEditModalContextType } from "components/modals/ImageEditorProvider";
 import { PrimaryButtonCompacted } from "components/styles/PrimaryButtonCompacted";
 import DropBoxProvider, { useDropBoxContext } from "components/styles/boxes/DropBoxProvider";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import { LoadingStatusEnum } from "core/constants/enums/LoadingStatusEnum";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
 import { useAppDispatch, useAppSelector } from "core/redux/reduxHooks";
@@ -24,7 +24,7 @@ const UploadImageBoxStyled = styled(Box)(() => sx({
     gap: "24px",
     alignItems: "center",
     width: "100%",
-    borderRadius: "4px"
+    borderRadius: RADIUS.MD
 })) as typeof Box;
 
 const ImageIconStyled = styled(Box)(() => sx({
@@ -86,7 +86,7 @@ const DroppableBoxStyled = ({ imageUrl }: { imageUrl: string }) => {
                     "img": { width: "100%", height: "100%", objectFit: "cover" },
                     opacity: isDragActive ? "0.5" : "1"
                 }}>
-                    <img src={imageUrl} alt="Profile image" style={{ borderRadius: "4px" }} />
+                    <img src={imageUrl} alt="Profile image" style={{ borderRadius: RADIUS.MD }} />
 
                     <EditIconBoxStyled onClick={setOpen}>
                         <IconButton><IconBoxStyled><EditIcon /></IconBoxStyled></IconButton>

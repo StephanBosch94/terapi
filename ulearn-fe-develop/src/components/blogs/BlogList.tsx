@@ -12,10 +12,11 @@ import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 import Image from "next/image";
 import { ContainerStyled } from "components/styles/ContainerStyled";
+import { RADIUS } from "components/styles/constants/ColorsConstatnts";
 
 const StyledImage = styled(Box)(() => sx({
     img: {
-        borderRadius: "4px",
+        borderRadius: RADIUS.MD,
         width: "100%",
         height: "auto"
     }
@@ -23,7 +24,7 @@ const StyledImage = styled(Box)(() => sx({
 
 const StyledImageSmall = styled(Box)(() => sx({
     img: {
-        borderRadius: "4px",
+        borderRadius: RADIUS.MD,
         width: "auto",
         height: "140px"
     }
