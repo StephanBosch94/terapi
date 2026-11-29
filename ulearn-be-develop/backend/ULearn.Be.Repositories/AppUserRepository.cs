@@ -130,13 +130,15 @@ public class AppUserRepository : BaseRepository, IAppUserRepository
             .Where(x => x.UserRoleId == (int)CUserRoleEnum.Tutor)
             .Where(x => !x.Excluded);
 
-        var duplicateNamesUserIds = queryBase
+        // Async: a synchronous query here blocks a thread-pool thread per request and stalls the
+        // whole API under load (this endpoint backs the public home page).
+        var duplicateNamesUserIds = await queryBase
             .ToAppTutorCardList()
             .Filter(filter)
             .GroupBy(x => new { x.FirstName, x.LastName })
             .Where(x => x.Count() > 1)
             .Select(x => x.Max(y => y.UserId))
-            .ToList();
+            .ToListAsync();
 
         return await queryBase
             .Where(x => !duplicateNamesUserIds.Contains(x.UserId))
