@@ -1,0 +1,127 @@
+# Deploys the backend (API + Scheduler) to Azure Container Apps.
+# One-time setup: infra/azure/README.md
+name: Deploy backend to Azure
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'ulearn-be-develop/**'
+      - 'infra/azure/**'
+      - '.github/workflows/azure-backend.yml'
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # OIDC login to Azure, no stored Azure password
+  contents: read
+
+concurrency:
+  group: azure-backend-production
+  cancel-in-progress: false   # never interrupt a running migration
+
+env:
+  RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+  TEMPLATE: infra/azure/main.bicep
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Azure login (OIDC)
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Write deployment parameters
+        # Secrets go into a parameters file so they never appear on a command line.
+        env:
+          POSTGRES_ADMIN_PASSWORD: ${{ secrets.POSTGRES_ADMIN_PASSWORD }}
+          MASTER_PASSWORD: ${{ secrets.MASTER_PASSWORD }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          AUTH_COOKIE_DOMAIN: ${{ vars.AUTH_COOKIE_DOMAIN }}
+          SEED_TEST_DATA: ${{ vars.SEED_TEST_DATA }}
+        run: |
+          umask 077
+          jq -n \
+            --arg pg "$POSTGRES_ADMIN_PASSWORD" --arg mp "$MASTER_PASSWORD" --arg jwt "$JWT_SECRET" \
+            --arg domain "${AUTH_COOKIE_DOMAIN:-}" --argjson seed "${SEED_TEST_DATA:-false}" \
+            '{ "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+               contentVersion: "1.0.0.0",
+               parameters: {
+                 postgresAdminPassword: { value: $pg },
+                 masterPassword: { value: $mp },
+                 jwtSecret: { value: $jwt },
+                 authCookieDomain: { value: $domain },
+                 seedTestData: { value: $seed } } }' > "$RUNNER_TEMP/params.json"
+
+      - name: Preview infrastructure changes
+        run: |
+          az deployment group what-if -g "$RESOURCE_GROUP" -f "$TEMPLATE" -p @"$RUNNER_TEMP/params.json"
+
+      - name: Base infrastructure (database, SignalR, storage, registry, environment)
+        id: base
+        run: |
+          out=$(az deployment group create -g "$RESOURCE_GROUP" -n base-${{ github.run_number }} \
+            -f "$TEMPLATE" -p @"$RUNNER_TEMP/params.json" --query properties.outputs -o json)
+          echo "registry=$(jq -r .registryName.value <<<"$out")" >> "$GITHUB_OUTPUT"
+          echo "login_server=$(jq -r .registryLoginServer.value <<<"$out")" >> "$GITHUB_OUTPUT"
+          echo "job=$(jq -r .migrationJobName.value <<<"$out")" >> "$GITHUB_OUTPUT"
+
+      - name: Build images in Azure Container Registry
+        id: images
+        working-directory: ulearn-be-develop
+        run: |
+          tag="${GITHUB_SHA::12}"
+          az acr build -r "${{ steps.base.outputs.registry }}" -t "yaspeak-api:$tag" \
+            -f backend/ULearn.Be.Api/Dockerfile . --no-logs
+          az acr build -r "${{ steps.base.outputs.registry }}" -t "yaspeak-scheduler:$tag" \
+            -f backend/Yaspeak.Be.Scheduler/Dockerfile . --no-logs
+          echo "api=${{ steps.base.outputs.login_server }}/yaspeak-api:$tag" >> "$GITHUB_OUTPUT"
+          echo "scheduler=${{ steps.base.outputs.login_server }}/yaspeak-scheduler:$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Run database migrations
+        run: |
+          az deployment group create -g "$RESOURCE_GROUP" -n migrate-${{ github.run_number }} \
+            -f "$TEMPLATE" -p @"$RUNNER_TEMP/params.json" \
+            -p deployMigrationJob=true apiImage="${{ steps.images.outputs.api }}" -o none
+          job="${{ steps.base.outputs.job }}"
+          execution=$(az containerapp job start -g "$RESOURCE_GROUP" -n "$job" --query name -o tsv)
+          echo "Started $execution"
+          for _ in $(seq 1 120); do
+            status=$(az containerapp job execution show -g "$RESOURCE_GROUP" -n "$job" \
+              --job-execution-name "$execution" --query properties.status -o tsv)
+            echo "status: $status"
+            case "$status" in
+              Succeeded) exit 0 ;;
+              Failed|Stopped|Degraded) echo "::error::Migration job $execution $status"; exit 1 ;;
+            esac
+            sleep 15
+          done
+          echo "::error::Migration job $execution timed out"; exit 1
+
+      - name: Deploy API and Scheduler
+        id: apps
+        run: |
+          out=$(az deployment group create -g "$RESOURCE_GROUP" -n apps-${{ github.run_number }} \
+            -f "$TEMPLATE" -p @"$RUNNER_TEMP/params.json" \
+            -p deployMigrationJob=true deployApps=true \
+               apiImage="${{ steps.images.outputs.api }}" schedulerImage="${{ steps.images.outputs.scheduler }}" \
+            --query properties.outputs -o json)
+          echo "api_url=$(jq -r .apiUrl.value <<<"$out")" >> "$GITHUB_OUTPUT"
+
+      - name: Smoke test
+        run: |
+          url="${{ steps.apps.outputs.api_url }}"
+          for _ in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' "${url}api/health/check" || true)
+            [ "$code" = "204" ] || [ "$code" = "200" ] && break
+            sleep 10
+          done
+          curl -fsS -o /dev/null "${url}api/codetable/subject"
+          echo "API is live at $url" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Set NEXT_PUBLIC_BE_API_URL and NEXT_PUBLIC_WEBSOCKET_API_ENDPOINT in Netlify to this URL." >> "$GITHUB_STEP_SUMMARY"

@@ -9,6 +9,9 @@
 # Optional:
 #   PORT             port to listen on (Railway sets it; default 8080)
 #   SEED_TEST_DATA   "true" to load the sample tutors/students on a fresh database
+#   RUN_MIGRATIONS   "false" to skip migrations/seeding (when they run as a separate job, e.g. on Azure
+#                    with several replicas: EF migrations must not run concurrently)
+#   MIGRATE_ONLY     "true" to run migrations/seeding and exit (the separate migration job)
 #   Any other ASP.NET setting, e.g. AuthSettings__Domain=example.com
 set -euo pipefail
 
@@ -48,7 +51,8 @@ case "$(cs_value "SSL Mode" SslMode | tr '[:upper:]' '[:lower:]')" in
     require|verifyca|verify-ca|verifyfull|verify-full) export PGSSLMODE=require ;;
 esac
 
-# --- Secrets -----------------------------------------------------------------
+# --- Secrets (only needed to run the API, not for a migration-only run) ---------
+if [ "${MIGRATE_ONLY:-false}" != "true" ]; then
 : "${MASTER_PASSWORD:?Set MASTER_PASSWORD}"
 export MasterPasswordSettings__MasterPassword="$MASTER_PASSWORD"
 
@@ -65,8 +69,10 @@ fi
 export DiskSettings__FileStoragePath="${DiskSettings__FileStoragePath:-/app/data/}"
 mkdir -p "$DiskSettings__FileStoragePath"
 export ASPNETCORE_URLS="http://0.0.0.0:${PORT:-8080}"
+fi
 
 # --- Database ----------------------------------------------------------------
+migrate_and_seed() {
 log "Waiting for database ${PGHOST}:${PGPORT}/${PGDATABASE}"
 for _ in $(seq 1 30); do
     pg_isready -q && break
@@ -89,6 +95,19 @@ fi
 # Fills only missing translations, so it is safe to run on every start.
 log "Seeding missing translations"
 psql -q -v ON_ERROR_STOP=1 -f /app/database/scripts/translations/seed_translations.sql
+}
+
+if [ "${MIGRATE_ONLY:-false}" = "true" ]; then
+    migrate_and_seed
+    log "Migrations finished (MIGRATE_ONLY=true), exiting"
+    exit 0
+fi
+
+if [ "${RUN_MIGRATIONS:-true}" = "true" ]; then
+    migrate_and_seed
+else
+    log "Skipping migrations (RUN_MIGRATIONS=false)"
+fi
 
 log "Starting API on ${ASPNETCORE_URLS}"
 exec dotnet ULearn.Be.Api.dll
