@@ -1,5 +1,5 @@
-﻿# .dockerignore
+# .dockerignore
 
-bin/
-obj/
+**/bin/
+**/obj/
 .idea/
