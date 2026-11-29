@@ -1,6 +1,8 @@
 [build]
   base = "ulearn-fe-develop"
   command = "npm run build"
+  # Relative to `base`. The Next.js runtime refuses to publish the base directory itself.
+  publish = ".next"
 
 [build.environment]
   NODE_VERSION = "18"
