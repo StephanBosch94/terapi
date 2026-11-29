@@ -10,7 +10,13 @@ public static class ConfigurationUtil
 
     public static string LoadConnectionString(string name)
     {
-        
+        /* Containers (e.g. Railway) pass the connection string as an environment variable instead of a file */
+        var fromEnvironment = Environment.GetEnvironmentVariable($"ConnectionStrings__{name}");
+        if (!string.IsNullOrEmpty(fromEnvironment))
+        {
+            return fromEnvironment;
+        }
+
         var filePath = GetFilePath();
         var fileName = Path.GetFileName(filePath);
         if (!System.IO.File.Exists(filePath))

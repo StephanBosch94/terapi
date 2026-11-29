@@ -1,3 +1,10 @@
+// next/image only loads hosts listed here. Add the backend's host (e.g. a Railway URL) automatically,
+// since profile photos are served by the API.
+const backendImageHosts = [process.env.NEXT_PUBLIC_PROD_PUBLIC_BE_API_URL, process.env.NEXT_PUBLIC_BE_API_URL]
+    .filter(Boolean)
+    .map((url) => { try { return new URL(url).hostname; } catch { return null; } })
+    .filter(Boolean);
+
 module.exports = {
     webpack(config) {
         config.module.rules.push({
@@ -25,7 +32,8 @@ module.exports = {
             'www.yaspeak.com', 
             'beapi.int.yaspeak.com', 
             'prod.beapi.yaspeak.com',
-            'api.yaspeak.lerybuilds.com'
+            'api.yaspeak.lerybuilds.com',
+            ...backendImageHosts
         ]
     },
 };
