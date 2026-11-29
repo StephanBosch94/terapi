@@ -35,6 +35,28 @@ const getLocale = (locale: string | undefined) => {
         : FALLBACK_LANGUAGE_CODE;
 }
 
+// Data below is identical for every visitor, but every server-rendered page needs it.
+// Cache it in the server's memory so a busy site doesn't send ~6 API calls per page view.
+// Promises are cached (not results), so concurrent requests share one in-flight call;
+// failed calls are evicted immediately so they're retried on the next request.
+const SHARED_DATA_TTL_MS = 5 * 60 * 1000;
+const sharedDataCache = new Map<string, { expiresAt: number, value: Promise<unknown> }>();
+
+const cachedOnServer = <T,>(key: string, load: () => Promise<T>): Promise<T> => {
+    if (typeof window !== "undefined") return load();
+
+    const now = Date.now();
+    const hit = sharedDataCache.get(key);
+    if (hit && hit.expiresAt > now) return hit.value as Promise<T>;
+
+    const value = load();
+    sharedDataCache.set(key, { expiresAt: now + SHARED_DATA_TTL_MS, value });
+    value.catch(() => {
+        if (sharedDataCache.get(key)?.value === value) sharedDataCache.delete(key);
+    });
+    return value;
+}
+
 export const fetchDefaultPageDataFromProps = async (props: GetServerSidePropsContext): Promise<DefaultPagePropsType> => {
     const detectedIp = requestIp.getClientIp(props.req);
     const cookiesCurrency = props.req.cookies[cookieConstants.currencyCode];
@@ -45,12 +67,12 @@ export const fetchDefaultPageDataFromProps = async (props: GetServerSidePropsCon
 
 export const fetchDefaultPageData = async (locale: string | undefined, currencyCode?: string, headers?: IncomingHttpHeaders): Promise<DefaultPagePropsType> => {
     const currentLocale = getLocale(locale);
-    const envConfigurationsPromise = CodetableService.getEnvConfiguration();
-    const subjectsPromise = CodetableService.getSubjects();
-    const specializationsPromise = CodetableService.getSpecializations();
-    const currenciesPromise = CodetableService.getCurrencies();
-    const currTranslationsPromise = TranslationService.getTranslationsByCode(currentLocale);
-    const languagesPromise = TranslationService.getTranslationLanguages();
+    const envConfigurationsPromise = cachedOnServer("envConfigurations", () => CodetableService.getEnvConfiguration());
+    const subjectsPromise = cachedOnServer("subjects", () => CodetableService.getSubjects());
+    const specializationsPromise = cachedOnServer("specializations", () => CodetableService.getSpecializations());
+    const currenciesPromise = cachedOnServer("currencies", () => CodetableService.getCurrencies());
+    const currTranslationsPromise = cachedOnServer(`translations:${currentLocale}`, () => TranslationService.getTranslationsByCode(currentLocale));
+    const languagesPromise = cachedOnServer("translationLanguages", () => TranslationService.getTranslationLanguages());
 
     const [
         envConfigurationsRes,

@@ -28,11 +28,25 @@ if [ -z "${ConnectionStrings__RepositoryDb:-}" ]; then
     [ "$db_port" = "$hostport" ] && db_port=5432
     export ConnectionStrings__RepositoryDb="Host=${db_host};Port=${db_port};Database=${db_name};Username=${db_user};Password=${db_pass}"
 fi
-export PGHOST="$(sed -E 's/.*Host=([^;]+).*/\1/' <<<"$ConnectionStrings__RepositoryDb")"
-export PGPORT="$(sed -E 's/.*Port=([^;]+).*/\1/' <<<"$ConnectionStrings__RepositoryDb")"
-export PGDATABASE="$(sed -E 's/.*Database=([^;]+).*/\1/' <<<"$ConnectionStrings__RepositoryDb")"
-export PGUSER="$(sed -E 's/.*Username=([^;]+).*/\1/' <<<"$ConnectionStrings__RepositoryDb")"
-export PGPASSWORD="$(sed -E 's/.*Password=([^;]+).*/\1/' <<<"$ConnectionStrings__RepositoryDb")"
+# Expose the same database to psql (used for seeding). Keys are matched case-insensitively,
+# with the common Npgsql aliases (Server, User Id, ...).
+cs_value() {
+    local key
+    for key in "$@"; do
+        local value
+        value="$(tr ';' '\n' <<<"$ConnectionStrings__RepositoryDb" \
+            | awk -F= -v k="$key" 'tolower($1)==tolower(k) { sub(/^[^=]*=/, ""); print; exit }')"
+        if [ -n "$value" ]; then printf '%s' "$value"; return; fi
+    done
+}
+PGHOST="$(cs_value Host Server)"; export PGHOST
+PGPORT="$(cs_value Port)"; export PGPORT="${PGPORT:-5432}"
+PGDATABASE="$(cs_value Database)"; export PGDATABASE
+PGUSER="$(cs_value Username "User Id" "User ID" UserId User)"; export PGUSER
+PGPASSWORD="$(cs_value Password)"; export PGPASSWORD
+case "$(cs_value "SSL Mode" SslMode | tr '[:upper:]' '[:lower:]')" in
+    require|verifyca|verify-ca|verifyfull|verify-full) export PGSSLMODE=require ;;
+esac
 
 # --- Secrets -----------------------------------------------------------------
 : "${MASTER_PASSWORD:?Set MASTER_PASSWORD}"

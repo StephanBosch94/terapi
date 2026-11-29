@@ -35,7 +35,8 @@ public class Startup
         var connectionString = Configuration.GetConnectionString("RepositoryDb");
         services.AddControllers()
             .AddNewtonsoftJson(x => x.SerializerSettings.ReferenceLoopHandling = ReferenceLoopHandling.Ignore);
-        services.AddSignalR().AddNewtonsoftJsonProtocol();
+        services.AddSignalR().AddNewtonsoftJsonProtocol().AddScaleOutSignalR(Configuration);
+        services.AddSharedDataProtection(Configuration);
         services.AddEndpointsApiExplorer();
         services.AddSwaggerGen(c =>
         {
