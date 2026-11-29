@@ -19,7 +19,8 @@ const BoxContainer = styled(Box)(() => sx({
     display: "flex",
     justifyContent: "flex-start",
     width: "100%",
-    gap: "8px",
+    gap: "16px",
+    padding: "4px 2px 8px",
     flexFlow: { xs: "row noWrap", md: "row wrap" },
     overflowX: "auto",
     "::-webkit-scrollbar": {

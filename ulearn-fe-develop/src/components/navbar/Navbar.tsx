@@ -6,7 +6,7 @@ import HomeIcon from "assets/home.svg";
 import AppLogo from "assets/logo.svg";
 import AppLogoBusiness from "assets/app_logo_business.svg";
 import { useTranslation } from "components/core/TranslationProvider";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS, SHADOWS } from "components/styles/constants/ColorsConstatnts";
 import { useAppDispatch, useAppSelector } from "core/redux/reduxHooks";
 import { selectAuthStatus, selectIsAuthorized, selectUserRoleId } from "core/redux/authSlice";
 import MenuIcon from "assets/menu.svg";
@@ -111,7 +111,7 @@ const UserProfileBoxStyled = styled(Box)(() => sx({
   alignItems: "center",
   gap: "8px",
   padding: "8px",
-  borderRadius: "4px",
+  borderRadius: RADIUS.MD,
   ":hover": {
     backgroundColor: COLORS.PRIMARY_5
   }
@@ -194,20 +194,21 @@ const SeparatorBoxStyled = styled(Box)(() => sx({
 })) as typeof Box;
 
 const NavbarButtonStyled = styled(ButtonUnstyled)(() => sx({
-  color: COLORS.BLACK,
-  fontSize: "0.875rem",
+  color: COLORS.BLACK_80,
+  fontSize: "0.9rem",
   backgroundColor: "transparent",
   display: "flex",
   border: "none",
   fontWeight: 500,
   fontFamily: "inherit",
-  padding: "8px",
+  padding: "8px 14px",
   alignItems: "center",
   gap: "8px",
-  borderRadius: "4px",
-  transition: "none",
+  borderRadius: RADIUS.PILL,
+  transition: "background-color 160ms, color 160ms",
   ":hover": {
-    backgroundColor: COLORS.PRIMARY_5,
+    backgroundColor: COLORS.BLACK_5,
+    color: COLORS.BLACK,
     cursor: "pointer"
   }
 }));
@@ -276,7 +277,7 @@ const MiddleMenuBoxStyled = styled(Box)(() => sx({
   display: "flex",
   flexFlow: "row nowrap",
   alignItems: "center",
-  gap: "16px"
+  gap: "4px"
 })) as typeof Box;
 
 const RightMenuBoxStyled = styled(Box)(() => sx({
@@ -293,11 +294,21 @@ const LogoBoxStyled = styled(Box)(() => sx({
 })) as typeof Box;
 
 const PrimaryButtonStyled = styled(PrimaryButton)(() => sx({
-  padding: "9px 24px !important",
+  padding: "9px 20px !important",
+  fontSize: "0.875rem",
 })) as typeof PrimaryButton;
 
 const SecondaryButtonStyled = styled(SecondaryButton)(() => sx({
-  padding: "9px 24px !important",
+  padding: "9px 20px !important",
+  fontSize: "0.875rem",
+  backgroundColor: COLORS.BLACK,
+  borderColor: COLORS.BLACK,
+  color: COLORS.WHITE,
+  boxShadow: SHADOWS.SM,
+  ":hover": {
+    backgroundColor: COLORS.BLACK_80,
+    borderColor: COLORS.BLACK_80,
+  }
 })) as typeof SecondaryButton;
 
 const SwipeableDrawerStyled = styled(SwipeableDrawer)(() => sx({
@@ -309,12 +320,16 @@ const SwipeableDrawerStyled = styled(SwipeableDrawer)(() => sx({
 const AppBarStyled = styled(AppBar)<{ position: PositionType, scrolled: string }>(({ position, scrolled }) => sx({
   position: position,
   boxShadow: (scrolled === "true" && position === "sticky")
-    ? "0px 4px 5px 0px rgba(0,0,0,0.05)"
+    ? "0 1px 0 rgba(16,18,35,0.04), 0 8px 24px -12px rgba(16,18,35,0.12)"
     : "none",
   zIndex: position === "sticky" ? 1000 : 1,
   top: 0,
-  backgroundColor: COLORS.WHITE,
-  borderBottom: `1px solid ${COLORS.BLACK_10}`,
+  color: COLORS.BLACK,
+  backgroundColor: "rgba(255,255,255,0.78)",
+  backdropFilter: "saturate(180%) blur(16px)",
+  WebkitBackdropFilter: "saturate(180%) blur(16px)",
+  borderBottom: `1px solid ${(scrolled === "true" && position === "sticky") ? COLORS.BLACK_10 : "rgba(231,232,240,0.6)"}`,
+  transition: "box-shadow 200ms, border-color 200ms",
 }));
 
 const NavIconStyled = styled(Box)(() => sx({
@@ -344,7 +359,7 @@ export const NavbarRegularLogInButton = ({ source }: { source: NavbarSourceEnum 
 
   return (
     <Box>
-      <TertiaryButton sx={{ padding: "8px", ":hover": { backgroundColor: "transparent", textDecoration: "underline" } }} onClick={handleLogInModalClick}>
+      <TertiaryButton sx={{ padding: "9px 16px", color: COLORS.BLACK, fontSize: "0.875rem", ":hover": { backgroundColor: COLORS.BLACK_5 } }} onClick={handleLogInModalClick}>
         {t(TRANSLATION_KEYS.AUTHORIZATION.LOGIN.TITLE)}
       </TertiaryButton>
     </Box>
@@ -885,7 +900,7 @@ const Navbar = ({ position = "sticky", source = NavbarSourceEnum.other }: { posi
     <AuthModalProvider>
       <AppBarStyled position={position} scrolled={isScrolled.toString()} >
         <ContainerStyled>
-          <Toolbar disableGutters variant='dense' sx={{ height: 56 }}>
+          <Toolbar disableGutters variant='dense' sx={{ height: 64 }}>
             {screenType === "mobile" ? <NavbarMobile source={source} /> : <></>}
             {screenType === "desktop" ? <NavbarDesktop source={source} position={position} /> : <></>}
           </Toolbar>

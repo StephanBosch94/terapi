@@ -5,7 +5,7 @@ import { useAppDispatch, useAppSelector } from "core/redux/reduxHooks";
 import { getProfilePhotoUrl } from "core/services/Utils/imageUtil";
 import { getEmbededId, getYoutubeImageUrlFromQuery, getYoutubeVideoUrlFromQuery } from "core/services/Utils/youtubeUtil";
 import React, { useEffect, useState, useContext, useMemo, useCallback } from "react";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
 import {
     getUserAttribute,
@@ -214,7 +214,7 @@ const MessageButtonStyled = styled(SecondaryButton)({
     display: "inline-flex",
     gap: "8px",
     alignContent: "center",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     ":hover": {
         backgroundColor: COLORS.PRIMARY_10,
         color: COLORS.PRIMARY
@@ -254,7 +254,7 @@ const SpecializationItemBoxStyled = styled(Box)({
     gap: "8px",
     border: `1px solid ${COLORS.BLACK_10}`,
     padding: "4px 8px",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     a: {
         color: COLORS.PRIMARY
     }
@@ -308,7 +308,7 @@ const HeaderMobileBoxStyled = styled(Box)({
 const TextFieldStyled = styled(TextField)({
     width: "60px",
     border: `2px solid ${(COLORS.PRIMARY)}`,
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     "input": { padding: "4px 8px" },
     "fieldset": { border: "none" }
 }) as typeof TextField;

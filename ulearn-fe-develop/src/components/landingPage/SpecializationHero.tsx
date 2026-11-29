@@ -1,4 +1,5 @@
 import { styled, experimental_sx as sx } from "@mui/material/styles";
+import { HeroBackgroundBoxStyled } from "components/styles/boxes/HeroStyled";
 import { COLORS } from "components/styles/constants/ColorsConstatnts";
 import React from "react";
 import H1Styled from "components/styles/typography/H1Styled";
@@ -10,10 +11,7 @@ import { ContainerStyled } from "components/styles/ContainerStyled";
 import InjectIcon from "components/core/icons/InjectIcon";
 import { SpecializationType } from "core/services/Types/AppTypes";
 
-const BackgroundBoxStyled = styled(Box)(() => sx({
-    backgroundColor: COLORS.WHITE,
-    padding: { xs: "32px 0px", md: "120px 0px" },
-})) as typeof Box;
+const BackgroundBoxStyled = HeroBackgroundBoxStyled;
 
 const ContainerCustomStyled = styled(ContainerStyled)(() => sx({
     animation: "fade-up 0.5s",

@@ -1,5 +1,5 @@
 import { styled, experimental_sx as sx } from "@mui/material/styles";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import ButtonUnstyled from '@mui/base/ButtonUnstyled';
 import DeleteIcon from "assets/delete.svg";
 import Box from "@mui/material/Box";
@@ -11,7 +11,7 @@ const DeleteIconBoxStyled = styled(Box)(() => sx({
 })) as typeof Box;
 
 const DeleteButtonStyled = styled(ButtonUnstyled)(() => sx({
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     border: `1px solid ${COLORS.RED}`,
     backgroundColor: COLORS.WHITE,
     padding: "8px",

@@ -3,7 +3,7 @@ import { styled, experimental_sx as sx } from "@mui/material/styles";
 import { useTranslation } from "components/core/TranslationProvider";
 import Menu from "components/menu/Menu";
 import MenuItemsList from "components/menu/MenuItemList";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import MunuInputIcon from "components/styles/icons/MenuInputIcon";
 import CaptionTextStyled from "components/styles/typography/CaptionTextStyled";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
@@ -28,7 +28,7 @@ const InputBoxStyled = styled(Box)(() => sx({
     width: "100%",
     background: COLORS.WHITE,
     border: `1px solid ${(COLORS.BLACK_10)}`,
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     boxSizing: "border-box",
     padding: "10px 14px",
     fontWeight: 400,

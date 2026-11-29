@@ -1,5 +1,5 @@
 import { styled, experimental_sx as sx } from "@mui/material/styles";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS, GRADIENTS, SHADOWS } from "components/styles/constants/ColorsConstatnts";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
 import { AppReservationVM } from "core/services/Types/AppTypes";
 import { getProfilePhotoThumbnailUrl } from "core/services/Utils/imageUtil";
@@ -35,8 +35,9 @@ const BoxStyled = styled(Box)(() => sx({
     justifyContent: "space-between",
     padding: "16px",
     width: "100%",
-    backgroundColor: COLORS.PRIMARY,
-    borderRadius: "4px",
+    background: GRADIENTS.PRIMARY,
+    borderRadius: RADIUS.LG,
+    boxShadow: SHADOWS.PRIMARY,
 })) as typeof Box;
 
 const getActivityTranslationKey = (reservation: AppReservationVM, time: moment.Moment) => {

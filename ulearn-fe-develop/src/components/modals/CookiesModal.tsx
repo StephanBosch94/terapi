@@ -4,71 +4,75 @@ import { styled, experimental_sx as sx } from "@mui/material/styles";
 import { useEffect, useState } from "react";
 import { PrimaryButtonRectangle } from "../styles/PrimaryButtonRectangle";
 import { SecondaryButtonRectangle } from "../styles/SecondaryButtonRectangle";
-import { COLORS } from "../styles/constants/ColorsConstatnts";
+import { COLORS, FONTS, RADIUS, SHADOWS } from "../styles/constants/ColorsConstatnts";
 import Body1Styled from "components/styles/typography/Body1Styled";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
 import { useTranslation } from "components/core/TranslationProvider";
 import { getStorage } from "core/services/Core/StorageService";
 import { cacheConstants } from "core/constants/cacheConstants";
 import Typography from "@mui/material/Typography";
-import { ContainerStyled } from "components/styles/ContainerStyled";
 
 const IconBoxStyled = styled(Box)(() => ({
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    width: "58px",
-    height: "58px",
+    flex: "0 0 auto",
+    width: "40px",
+    height: "40px",
+    borderRadius: RADIUS.MD,
+    backgroundColor: COLORS.YELLOW_LIGHT,
     svg: {
-        transform: "scale(3)"
+        transform: "scale(1.5)"
     }
 })) as typeof Box;
 
 const ModalBoxStyled = styled(Box)(() => sx({
     position: "fixed",
     zIndex: "1200",
-    bottom: '0%',
-    left: '0%',
-    width: "100%",
-    backgroundColor: COLORS.PRIMARY,
-    boxShadow: 24,
+    bottom: { xs: "12px", md: "24px" },
+    left: { xs: "12px", md: "24px" },
+    right: { xs: "12px", md: "auto" },
+    width: { xs: "auto", md: "420px" },
+    backgroundColor: COLORS.WHITE,
+    border: `1px solid ${COLORS.BLACK_10}`,
+    borderRadius: RADIUS.LG,
+    boxShadow: SHADOWS.LG,
+    animation: "fade-up 0.4s cubic-bezier(0.2, 0, 0, 1)",
 })) as typeof Box;
 
 const ContentBoxStyled = styled(Box)(() => sx({
     display: "flex",
-    alignItems: "center",
-    flexFlow: { xs: "column ", md: "row" },
-    justifyContent: "center",
-    gap: { xs: "16px", md: "64px" },
-    padding: { xs: "24px", md: "40px" }
+    flexFlow: "column",
+    gap: "16px",
+    padding: { xs: "20px", md: "24px" }
 })) as typeof Box;
 
 const ButtonBoxStyled = styled(Box)(() => sx({
     display: "flex",
-    gap: "16px",
-    flexFlow: "column",
-    minWidth: "200px",
-    width: "100%"
+    gap: "8px",
+    flexFlow: "row",
+    width: "100%",
+    "> *": {
+        flex: "1 1 0",
+        padding: "10px 16px"
+    }
 })) as typeof Box;
 
 const HeadingBoxStyled = styled(Box)(() => sx({
     display: "flex",
-    gap: "8px",
-    flexFlow: "column noWrap",
-    textAlign: { xs: "center", md: "left" }
+    gap: "4px",
+    flexFlow: "column noWrap"
 })) as typeof Box;
 
 const DescriptionTextStyled = styled(Body1Styled)(() => sx({
     fontSize: {xs: "0.75rem", md: "0.875rem"},
-    color: COLORS.WHITE,
+    color: COLORS.BLACK_60,
     a: {
-        color: COLORS.WHITE
+        color: COLORS.PRIMARY
     }
 })) as typeof Body1Styled;
 
-const PrimaryButtonRectangleStyled = styled(PrimaryButtonRectangle)(() => sx({
-    border: `1px solid ${COLORS.WHITE}`
-})) as typeof PrimaryButtonRectangle;
+const PrimaryButtonRectangleStyled = PrimaryButtonRectangle;
 
 type CookiesType = "all" | "essential_only";
 
@@ -97,22 +101,22 @@ const CookiesModal = () => {
     return (
         <>
             {open ? (
-                <ModalBoxStyled>
-                    <ContainerStyled>
-                        <ContentBoxStyled>
+                <ModalBoxStyled role="dialog" aria-live="polite" aria-label={t(TRANSLATION_KEYS.COOKIES.TITLE)}>
+                    <ContentBoxStyled>
+                        <Box sx={{ display: "flex", gap: "14px", alignItems: "flex-start" }}>
                             <IconBoxStyled><CookiesIcon /></IconBoxStyled>
                             <HeadingBoxStyled>
-                                <Typography sx={{ color: COLORS.WHITE, fontWeight: "600", fontSize: { xs: "1rem", md: "1.25rem" } }}>{t(TRANSLATION_KEYS.COOKIES.TITLE)}</Typography>
-                                <DescriptionTextStyled sx={{ color: COLORS.WHITE }}
+                                <Typography sx={{ color: COLORS.BLACK, fontFamily: FONTS.DISPLAY, fontWeight: "600", fontSize: "1rem", letterSpacing: "-0.01em" }}>{t(TRANSLATION_KEYS.COOKIES.TITLE)}</Typography>
+                                <DescriptionTextStyled
                                     dangerouslySetInnerHTML={{ __html: t(TRANSLATION_KEYS.COOKIES.DESCRIPTION) }}
                                 />
                             </HeadingBoxStyled>
-                            <ButtonBoxStyled>
-                                <SecondaryButtonRectangle onClick={() => handleClick("all")}>{t(TRANSLATION_KEYS.COOKIES.ACCEPT_ALL)}</SecondaryButtonRectangle>
-                                <PrimaryButtonRectangleStyled onClick={() => handleClick("essential_only")}>{t(TRANSLATION_KEYS.COOKIES.JUST_ESSENTIAL)}</PrimaryButtonRectangleStyled>
-                            </ButtonBoxStyled>
-                        </ContentBoxStyled>
-                    </ContainerStyled>
+                        </Box>
+                        <ButtonBoxStyled>
+                            <SecondaryButtonRectangle onClick={() => handleClick("essential_only")}>{t(TRANSLATION_KEYS.COOKIES.JUST_ESSENTIAL)}</SecondaryButtonRectangle>
+                            <PrimaryButtonRectangleStyled onClick={() => handleClick("all")}>{t(TRANSLATION_KEYS.COOKIES.ACCEPT_ALL)}</PrimaryButtonRectangleStyled>
+                        </ButtonBoxStyled>
+                    </ContentBoxStyled>
                 </ModalBoxStyled>
             ) : <></>}
         </>

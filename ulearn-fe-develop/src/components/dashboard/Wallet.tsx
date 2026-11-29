@@ -1,7 +1,7 @@
 import { styled, experimental_sx as sx } from "@mui/material/styles";
 import Box from "@mui/system/Box";
 import Tooltip from "components/styles/Tooltip";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import Body1Styled from "components/styles/typography/Body1Styled";
 import H3Styled from "components/styles/typography/H3Styled";
 import InfoIcon from "assets/info.svg";
@@ -35,7 +35,7 @@ const WalletContentBox = styled(Box)(() => sx({
     display: "flex",
     flexDirection: "column",
     gap: "12px",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     minHeight: "160px",
     height: "100%"
 })) as typeof Box;

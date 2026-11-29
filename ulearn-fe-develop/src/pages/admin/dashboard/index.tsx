@@ -1,7 +1,7 @@
 import { styled, experimental_sx as sx } from "@mui/material/styles";
 import { TabsBoxStyled } from "components/styles/boxes/TabsBoxStyled";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
-import { TabItemButtonStyled } from "components/styles/TabItemButtonStyled";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
+import { TabItemButtonStyled, segmentedTabSx } from "components/styles/TabItemButtonStyled";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
 import { contextFactoryCreate, useAppDispatch, useAppSelector } from "core/redux/reduxHooks";
 import { selectFilteredTutors, setPublicTutorInfo, setTutorsFilter, setStudentsFilter, selectFilteredStudents, approveUser, selectApproveUserStatus, FilterTutorsResponseBody, refuseUser, selectRefuseUserStatus } from "core/redux/userSlice";
@@ -94,7 +94,7 @@ const HeaderBoxStyled = styled(Box)(() => sx({
 const CellButtonBoxStyled = styled(Box)(() => sx({
     width: "fit-content",
     padding: "4px 8px",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     ":hover": { backgroundColor: COLORS.PRIMARY_10, cursor: "pointer" }
 })) as typeof Box;
 
@@ -158,7 +158,7 @@ const ContentBoxStyled = styled(Box)(() => sx({
     display: "flex",
     flexDirection: "column",
     gap: "16px",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     overflowX: "auto",
     "::-webkit-scrollbar": {
         display: "none"
@@ -172,7 +172,7 @@ const ContentTableBoxStyled = styled(Box)(() => sx({
     display: "flex",
     flexDirection: "column",
     gap: "16px",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     overflowX: "auto",
     "::-webkit-scrollbar": {
         display: "none"
@@ -186,7 +186,7 @@ const ReviewsBox = styled(Box)(() => sx({
     display: "flex",
     flexDirection: "column",
     gap: "8px",
-    borderRadius: "4px"
+    borderRadius: RADIUS.MD
 })) as typeof Box;
 
 const StarBoxStyled = styled(Box)(() => sx({
@@ -1556,11 +1556,7 @@ const AdminDashboard = () => {
                         <TabsBoxStyled>
                             {Tabs.map((x, idx) => (
                                 <TabItemButtonStyled key={idx} onClick={() => setTab(x.type)}
-                                    sx={{
-                                        backgroundColor: currentTab === x.type ? COLORS.PRIMARY : "transparent",
-                                        color: currentTab === x.type ? COLORS.WHITE : COLORS.BLACK,
-                                        ":hover": { backgroundColor: currentTab === x.type ? COLORS.PRIMARY : COLORS.PRIMARY_10, color: currentTab === x.type ? COLORS.WHITE : COLORS.BLACK }
-                                    }}>
+                                    sx={segmentedTabSx(currentTab === x.type)}>
                                     {t(x.translationKey)}
                                 </TabItemButtonStyled>
                             ))}

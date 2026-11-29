@@ -8,7 +8,7 @@ import { getProfilePhotoThumbnailUrl } from "core/services/Utils/imageUtil";
 import FileService from "core/services/FileService";
 import { getShortName, getUserName } from "core/services/Utils/userUtils";
 import Moment from 'react-moment';
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import { useTranslation } from "components/core/TranslationProvider";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
 import { calculateHeight, getGrouppedMessagesByDay, getGrouppedMessagesByUserAndTime, hasUnreadMessages } from "core/services/Utils/messageUtil";
@@ -76,7 +76,7 @@ const InputBoxSizes = {
 const ConverstionalBoxStyled = styled(Box)(() => sx({
     ".active": {
         backgroundColor: COLORS.PRIMARY_10,
-        borderRadius: "4px"
+        borderRadius: RADIUS.MD
     }
 })) as typeof Box;
 
@@ -113,11 +113,11 @@ const ConversationBoxStyled = styled(Box)(() => sx({
     ":hover": {
         cursor: "pointer",
         backgroundColor: COLORS.BLACK_10,
-        borderRadius: "4px"
+        borderRadius: RADIUS.MD
     },
     ".active": {
         backgroundColor: COLORS.PRIMARY_10,
-        borderRadius: "4px"
+        borderRadius: RADIUS.MD
     }
 })) as typeof Box;
 
@@ -149,7 +149,7 @@ const AttachmentIconBoxStyled = styled(Box)(() => sx({
     justifyContent: "center",
     backgroundColor: COLORS.PRIMARY,
     color: COLORS.WHITE,
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     padding: "8px",
     "svg": {
         transform: "scale(1.25)"
@@ -209,7 +209,7 @@ const MessageDateBoxStyled = styled(Box)(() => sx({
 const MessageDateItemBoxStyled = styled(Box)(() => sx({
     p: "4px 8px",
     fontSize: "0.75rem",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     color: COLORS.BLACK
 }))
 
@@ -224,7 +224,7 @@ const ClickableSvgBoxStyled = styled(Box)(() => sx({
         cursor: "pointer",
         backgroundColor: COLORS.PRIMARY,
         color: COLORS.WHITE,
-        borderRadius: "4px"
+        borderRadius: RADIUS.MD
     }
 })) as typeof Box;
 
@@ -234,7 +234,7 @@ const InnerRowBoxStyled = styled(Box)(() => sx({
     alignItems: "flex-end",
     backgroundColor: COLORS.WHITE,
     padding: `${InputBoxSizes.textareaBox.padding}px 16px`,
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     border: `${InputBoxSizes.textareaBox.border}px solid ${COLORS.BLACK_10}`
 })) as typeof Box;
 
@@ -251,7 +251,7 @@ const FirstRowIconBoxStyled = styled(Box)(() => sx({
 })) as typeof Box;
 
 const DownloadableAttachmentBoxStyled = styled(Box)(() => sx({
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     backgroundColor: "white",
     color: COLORS.PRIMARY,
     textDecoration: "none",
@@ -516,7 +516,7 @@ const InputAttachmentFile = ({ file, onFileDelete }: { file: File, onFileDelete:
 const OpponentSkeleton = () => {
 
     return (
-        <Skeleton animation="wave" variant="rectangular" width="140px" height="48px" sx={{ borderRadius: "4px" }} />
+        <Skeleton animation="wave" variant="rectangular" width="140px" height="48px" sx={{ borderRadius: RADIUS.MD }} />
     )
 }
 

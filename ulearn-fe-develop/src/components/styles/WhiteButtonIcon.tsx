@@ -1,24 +1,26 @@
 import Button from "@mui/material/Button";
 import { experimental_sx as sx, styled } from "@mui/system";
 import React from "react";
-import { COLORS } from "./constants/ColorsConstatnts";
+import { COLORS, RADIUS, TRANSITIONS } from "./constants/ColorsConstatnts";
 
 export const WhiteIconButtonStyled = styled(Button)(() => sx({
   display: "flex",
-  padding: "6px 12px",
+  padding: "8px 16px",
   color: COLORS.BLACK,
   gap: "8px",
   backgroundColor: COLORS.WHITE,
   border: `1px solid ${COLORS.BLACK_10}`,
-  borderRadius: "4px",
-  fontWeight: "500",
+  borderRadius: RADIUS.PILL,
+  transition: TRANSITIONS.BASE,
+  fontWeight: "600",
   marginRight: "8px",
   width: { xs: "100%", md: "auto" },
   textDecoration: "none",
-  fontSize: "1rem",
+  fontSize: "0.9375rem",
   alignItems: "center",
   ":hover": {
-    backgroundColor: COLORS.PRIMARY_5,
+    backgroundColor: COLORS.BLACK_2,
+    borderColor: COLORS.BLACK_40,
     cursor: "pointer"
   }
 })) as typeof Button;

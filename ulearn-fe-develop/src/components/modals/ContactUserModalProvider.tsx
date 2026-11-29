@@ -10,7 +10,7 @@ import { LoadingStatusEnum } from "core/constants/enums/LoadingStatusEnum";
 import CircularProgress from "components/styles/CircularProgressStyled";
 import routes from "routes/routes";
 import { ModalBoxStyled } from "../styles/boxes/ModalBoxStyled";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import { PrimaryButtonRectangle } from "components/styles/PrimaryButtonRectangle";
 import H5Styled from "components/styles/typography/H5Styled";
 import ModalsHeader from "./common/ModalsHeader";
@@ -42,7 +42,7 @@ const TextBoxStyled = styled(Box)(() => sx({
         p: "8px",
         minHeight: "120px",
         resize: "none",
-        borderRadius: "4px"
+        borderRadius: RADIUS.MD
     }
 })) as typeof Box;
 

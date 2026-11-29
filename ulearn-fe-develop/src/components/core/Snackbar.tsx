@@ -6,6 +6,7 @@ import XIcon from 'assets/x-circle-fill.svg';
 import H5Styled from "components/styles/typography/H5Styled";
 import React from 'react';
 import Box from '@mui/material/Box';
+import { RADIUS } from "components/styles/constants/ColorsConstatnts";
 
 const MainBoxStyled = styled(Box)({
     minWidth: "400px",
@@ -15,7 +16,7 @@ const MainBoxStyled = styled(Box)({
     padding: "16px",
     gap: "12px",
     border: `1px solid ${COLORS.BLACK_10}`,
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     boxShadow: "4px 4px 4px rgba(0, 0, 0, 0.1)",
     backgroundColor: COLORS.WHITE,
     opacity: 1,

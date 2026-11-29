@@ -19,7 +19,7 @@ import routes from "routes/routes";
 import PStyled from "components/styles/typography/PStyled";
 import RadioButton from "components/styles/RadioButton";
 import { LoadingStatusEnum } from "core/constants/enums/LoadingStatusEnum";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import CircularProgressCustom from "components/styles/CircularProgressStyled";
 import H2Styled from "components/styles/typography/H2Styled";
 import { isDispatchFulfilled } from "core/services/Utils/apiUtil";
@@ -54,7 +54,7 @@ const SetRoleOuterBoxStyled = styled(Box)(() => sx({
     maxWidth: "794px",
     border: { md: `1px solid ${COLORS.BLACK_10}` },
     flexFlow: "column noWrap",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     padding: { xs: 0, md: "40px" },
     gap: "40px"
 })) as typeof Box;
@@ -71,7 +71,7 @@ const RoleItemBoxStyled = styled(Box)(() => sx({
     display: "flex",
     border: `1px solid ${COLORS.BLACK_10}`,
     flexFlow: "column noWrap",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     padding: "20px",
     gap: "12px",
     width: { xs: "100%", md: "auto" },

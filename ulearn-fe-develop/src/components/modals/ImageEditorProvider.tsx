@@ -4,7 +4,7 @@ import ModalsHeader from "components/modals/common/ModalsHeader";
 import { PrimaryButtonRectangle } from "components/styles/PrimaryButtonRectangle";
 import { SecondaryButtonRectangle } from "components/styles/SecondaryButtonRectangle";
 import { ModalBoxSmallStyled } from "components/styles/boxes/ModalBoxSmallStyled";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import PStyled from "components/styles/typography/PStyled";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
 import { contextFactoryCreate } from "core/redux/reduxHooks";
@@ -159,7 +159,7 @@ const ImageEditorModalProvider = ({ imageUrl, children, onSave }: { imageUrl: st
                                 display: "flex",
                                 alignItems: "center",
                                 padding: "4px",
-                                borderRadius: "4px",
+                                borderRadius: RADIUS.MD,
                                 color: COLORS.PRIMARY,
                                 border: `1px solid ${COLORS.PRIMARY}`,
                                 background: COLORS.WHITE,

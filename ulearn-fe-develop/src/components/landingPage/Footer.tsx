@@ -1,4 +1,4 @@
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS, TRANSITIONS } from "components/styles/constants/ColorsConstatnts";
 import { styled, experimental_sx as sx } from "@mui/material/styles";
 import Link from "next/link";
 import AppLogo from "assets/logo.svg";
@@ -19,22 +19,28 @@ import { ContainerStyled } from "components/styles/ContainerStyled";
 import TrustPilotWidget from "components/styles/TrustPilotWidget";
 
 const BackgroundBoxStyled = styled(Box)(() => sx({
-    padding: { xs: "60px 0px 20px 0px", md: "60px 0px" }
+    padding: { xs: "56px 0px 24px 0px", md: "88px 0px 40px" },
+    borderTop: `1px solid ${COLORS.BLACK_10}`
 })) as typeof Box;
 
 const GroupTitleStyled = styled(PStyled)(() => sx({
-    marginBottom: "16px",
+    marginBottom: "20px",
     fontWeight: 600,
-    color: COLORS.BLACK
+    fontSize: "0.8125rem",
+    letterSpacing: "0.06em",
+    textTransform: "uppercase",
+    color: COLORS.BLACK_40
 })) as typeof PStyled;
 
 const LinkTextStyled = styled(Body1Styled)(() => sx({
-    marginBottom: "16px",
+    marginBottom: "12px",
     textDecoration: "none !important",
-    color: `${COLORS.BLACK} !important`,
+    fontSize: "0.9375rem",
+    color: `${COLORS.BLACK_80} !important`,
+    transition: TRANSITIONS.BASE,
     ":hover": {
         cursor: "pointer",
-        textDecoration: "underline !important",
+        color: `${COLORS.PRIMARY} !important`,
     }
 })) as typeof Body1Styled;
 
@@ -46,7 +52,7 @@ const IconStyled = styled(Box)(() => sx({
     padding: "4px",
     backgroundColor: COLORS.WHITE,
     border: `1px solid ${COLORS.BLACK_10}`,
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     svg: {
         color: COLORS.PRIMARY
     }
@@ -59,7 +65,7 @@ const StyledGrid = styled(Grid)(() => sx({
 
 const SocialMediaBoxStyled = styled(Box)(() => sx({
     display: "flex",
-    gap: "24px",
+    gap: "8px",
     height: "auto",
     paddingLeft: "4px",
     justifyContent: {xs:"center", md:"end"},
@@ -69,20 +75,34 @@ const SocialMediaBoxStyled = styled(Box)(() => sx({
 const CompanyInfoBoxStyled = styled(Box)(() => sx({
     display: "flex",
     flexFlow: "column",
-    gap: "16px"
+    gap: "8px",
+    marginTop: "16px"
 })) as typeof Box;
 
 const SocialMediaIconStyled = styled(Box)(() => sx({
-    transform: "scale(1.5)",
-    color: COLORS.PRIMARY,
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    width: "40px",
+    height: "40px",
+    borderRadius: RADIUS.PILL,
+    border: `1px solid ${COLORS.BLACK_10}`,
+    color: COLORS.BLACK_80,
+    transition: TRANSITIONS.BASE,
+    svg: {
+        width: "20px",
+        height: "20px"
+    },
     ":hover": {
         cursor: "pointer",
-        color: COLORS.PRIMARY_HOVER,
+        color: COLORS.WHITE,
+        backgroundColor: COLORS.BLACK,
+        borderColor: COLORS.BLACK,
     }
 })) as typeof Box;
 
 const Body1StyledBlack = styled(Body1Styled)(() => sx({
-    color: COLORS.BLACK,
+    color: COLORS.BLACK_60,
 })) as typeof Body1Styled;
 
 const Footer = ({ bgColor }: { bgColor: string }) => {
@@ -137,7 +157,7 @@ const Footer = ({ bgColor }: { bgColor: string }) => {
                         </Box>
                     </Grid>
                 </StyledGrid>
-                <Divider sx={{ margin: { xs: "20px 0px", md: "60px 0px", borderColor: COLORS.BLACK_10 } }} />
+                <Divider sx={{ margin: { xs: "24px 0px", md: "56px 0px 32px" }, borderColor: COLORS.BLACK_10 }} />
                 <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexFlow: { xs: "column noWrap", md: "row noWrap", gap: "24px" } }}>
                     <TrustPilotWidget />
                     <SocialMediaBoxStyled>

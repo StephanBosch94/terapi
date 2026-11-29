@@ -1,5 +1,5 @@
 import { styled, experimental_sx as sx } from "@mui/material/styles";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, GRADIENTS, RADIUS, SHADOWS } from "components/styles/constants/ColorsConstatnts";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
 import React, { useContext } from "react";
 import { useTranslation } from "components/core/TranslationProvider";
@@ -35,13 +35,14 @@ const BoxStyled = styled(Box)(() => sx({
     display: "flex",
     alignItems: { xs: "start", md: "center" },
     justifyContent: "space-between",
-    padding: "12px 12px",
+    padding: { xs: "16px", md: "14px 14px 14px 20px" },
     justifyItems: "center",
     flexFlow: { xs: "column noWrap", md: "row noWrap" },
     width: "100%",
     gap: "16px",
-    backgroundColor: COLORS.PRIMARY,
-    borderRadius: "4px"
+    background: GRADIENTS.PRIMARY,
+    borderRadius: RADIUS.LG,
+    boxShadow: SHADOWS.PRIMARY
 })) as typeof Box;
 
 const BookLesson = ({ titleKey, buttonKey, subjectId, showIcon = true }: { titleKey: string, buttonKey: string, subjectId: number | null | undefined, showIcon?: boolean }) => {

@@ -1,7 +1,7 @@
 import { styled, experimental_sx as sx } from "@mui/material/styles";
 import React, { useState } from "react";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import { ScrollBoxStyled } from "components/styles/boxes/ScrollBoxStyled";
 import { useTranslation } from "components/core/TranslationProvider";
 import { useAppDataContext } from "components/core/providers/AppProvider";
@@ -14,38 +14,40 @@ const ContainerStyled = styled(Box)(() => sx({
     width: "100%",
     p: "4px",
     gap: "8px",
-    borderRadius: "4px",
-    padding: "6px",
-    backgroundColor: COLORS.WHITE,
-    border: `1px solid ${COLORS.BLACK_10}`,
+    padding: "2px",
+    backgroundColor: "transparent",
     overflowX: "auto",
     "::-webkit-scrollbar": {
         display: "none"
     },
     ".active": {
-        backgroundColor: COLORS.PRIMARY,
+        backgroundColor: COLORS.BLACK,
+        borderColor: COLORS.BLACK,
         color: COLORS.WHITE,
         ":hover": {
-            backgroundColor: COLORS.PRIMARY
+            backgroundColor: COLORS.BLACK,
+            borderColor: COLORS.BLACK
         }
     }
 })) as typeof Box;
 
 const ButtonStyled = styled(Box)(() => sx({
     display: "flex",
-    py: "4px",
-    px: "8px",
-    color: COLORS.BLACK,
-    borderRadius: "4px",
+    py: "8px",
+    px: "16px",
+    color: COLORS.BLACK_80,
+    borderRadius: RADIUS.PILL,
     minWidth: "max-content",
-    fontWeight: 400,
+    fontWeight: 500,
     width: "auto",
-    fontSize: { xs: "0.95rem", md: "0.875rem" },
-    border: "none",
-    backgroundColor: "transparent",
+    fontSize: "0.875rem",
+    border: `1px solid ${COLORS.BLACK_10}`,
+    backgroundColor: COLORS.WHITE,
+    transition: "background-color 160ms, border-color 160ms, color 160ms",
     ":hover": {
         cursor: "pointer",
-        backgroundColor: COLORS.PRIMARY_10
+        borderColor: COLORS.BLACK_40,
+        color: COLORS.BLACK
     }
 })) as typeof Box;
 

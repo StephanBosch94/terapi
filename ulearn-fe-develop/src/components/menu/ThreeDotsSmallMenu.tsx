@@ -1,5 +1,5 @@
 import Menu, { MenuPropsType } from "./Menu";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import { styled } from "@mui/material/styles";
 import Box from "@mui/material/Box";
 import DotsIcon from "assets/3_dots.svg";
@@ -7,7 +7,7 @@ import DotsIcon from "assets/3_dots.svg";
 const EventDotsIconBox = styled(Box)({
     border: `1px solid ${COLORS.PRIMARY}`,
     padding: "4px",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     alignItems: "center",
     display: "flex",
     color: COLORS.PRIMARY,

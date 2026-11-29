@@ -1,4 +1,5 @@
 import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { HeroDarkBackgroundBoxStyled, HeroImageFrameStyled } from "components/styles/boxes/HeroStyled";
 import { styled, experimental_sx as sx } from "@mui/material/styles";
 import React from "react";
 import H1Styled from "components/styles/typography/H1Styled";
@@ -19,10 +20,7 @@ import { WhiteButtonStyled } from "components/styles/WhiteButtonStyled";
 import { OutlineButtonStyled } from "components/styles/OutlineButtonStyled";
 import { ContainerStyled } from "components/styles/ContainerStyled";
 
-const BackgroundBoxStyled = styled(Box)(() => sx({
-    backgroundColor: COLORS.PRIMARY,
-    padding: { xs: "32px 0px", md: "80px 0px" }
-})) as typeof Box;
+const BackgroundBoxStyled = HeroDarkBackgroundBoxStyled;
 
 const LeftHeroSectionStyled = styled(Box)(() => sx({
     display: "flex",
@@ -81,7 +79,7 @@ const IconStyled = styled(Box)(() => sx({
     alignItems: "center",
     justifyContent: "center",
     svg: {
-        color: COLORS.WHITE
+        color: COLORS.LIME
     }
 })) as typeof Box;
 
@@ -116,7 +114,9 @@ const CompanyHero = () => {
                         </FeatureBoxStyled>
                     </LeftHeroSectionStyled>
                     <ImageBoxStyled>
-                        <Image src="/images/business_hero.png" placeholder="blur" blurDataURL={LOADING_IMAGES.COMPANY_HERO.MAIN} width={552} height={531} quality={75} priority={true} alt={t(TRANSLATION_KEYS.COMPANY_LANDING_PAGE.TITLE)} />
+                        <HeroImageFrameStyled>
+                            <Image src="/images/business_hero.png" placeholder="blur" blurDataURL={LOADING_IMAGES.COMPANY_HERO.MAIN} width={552} height={531} quality={75} priority={true} alt={t(TRANSLATION_KEYS.COMPANY_LANDING_PAGE.TITLE)} />
+                        </HeroImageFrameStyled>
                     </ImageBoxStyled>
                 </ContainerCustomStyled>
             </BackgroundBoxStyled>

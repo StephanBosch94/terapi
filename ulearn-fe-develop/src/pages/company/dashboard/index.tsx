@@ -7,11 +7,11 @@ import Wallet from "components/dashboard/Wallet";
 import WelcomeBackUser from "components/dashboard/WelcomeBackUser";
 import Navbar from "components/navbar/Navbar";
 import ErrorPage from "components/pages/ErrorPage";
-import { TabItemButtonStyled } from "components/styles/TabItemButtonStyled";
+import { TabItemButtonStyled, segmentedTabSx } from "components/styles/TabItemButtonStyled";
 import { DashboardBoxStyled } from "components/styles/boxes/DashboardBoxStyled";
 import LinearProgressStyled from "components/styles/boxes/LinearProgressStyled";
 import { TabsBoxStyled } from "components/styles/boxes/TabsBoxStyled";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import H4Styled from "components/styles/typography/H4Styled";
 import { LoadingStatusEnum } from "core/constants/enums/LoadingStatusEnum";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
@@ -141,7 +141,7 @@ const Body1BlackStyled = styled(Body1Styled)({
 
 const PeopleBoxStyled = styled(Box)(() => sx({
     width: "100%",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     display: "flex",
     gap: "24px",
     border: `1px solid ${COLORS.BLACK_10}`,
@@ -185,7 +185,7 @@ const EmptyPeopleContentStyled = styled(Box)({
     justifyContent: "center",
     border: `1px solid ${COLORS.BLACK_10}`,
     padding: "80px 0px",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     flexFlow: "column noWrap",
     height: "100%",
     alignContent: "center"
@@ -251,11 +251,7 @@ const Navigation = ({ }) => {
                     <TabItemButtonStyled
                         key={idx}
                         onClick={() => setCurrentTab(x.type)}
-                        sx={{
-                            backgroundColor: currentTab === x.type ? COLORS.PRIMARY : "transparent",
-                            color: currentTab === x.type ? COLORS.WHITE : COLORS.BLACK,
-                            ":hover": { backgroundColor: currentTab === x.type ? COLORS.PRIMARY : COLORS.PRIMARY_10, color: currentTab === x.type ? COLORS.WHITE : COLORS.BLACK }
-                        }}>
+                        sx={segmentedTabSx(currentTab === x.type)}>
                         {t(x.translationKey)}
                     </TabItemButtonStyled>
                 ))}

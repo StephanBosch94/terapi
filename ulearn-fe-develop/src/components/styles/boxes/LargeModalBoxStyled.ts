@@ -1,6 +1,6 @@
 import { styled, experimental_sx as sx } from "@mui/material/styles";
 import Box from "@mui/material/Box";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS, SHADOWS } from "components/styles/constants/ColorsConstatnts";
 
 const LargeModalBoxStyled = styled(Box)(() => sx({
     maxWidth: { xs: "calc(100% - 16px)", md: "auto" },
@@ -11,13 +11,13 @@ const LargeModalBoxStyled = styled(Box)(() => sx({
     left: "50%",
     transform: 'translate(-50%, -50%)',
     padding: { xs: "24px", md: "40px" },
-    boxShadow: "0px 4px 4px rgba(0, 0, 0, 0.1)",
+    boxShadow: SHADOWS.LG,
     textAlign: "center",
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
     flexFlow: "row noWrap",
-    borderRadius: "4px",
+    borderRadius: RADIUS.XL,
     backgroundColor: COLORS.WHITE,
     border: `1px solid ${COLORS.BLACK_10}`,
     a: {

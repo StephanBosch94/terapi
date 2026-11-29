@@ -1,5 +1,5 @@
 import { styled, experimental_sx as sx } from "@mui/material/styles";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS, SHADOWS, TRANSITIONS } from "components/styles/constants/ColorsConstatnts";
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { useTranslation } from "components/core/TranslationProvider";
@@ -24,7 +24,7 @@ export type BrowserPropsType = { bgColor: string, data: DataType[] | undefined, 
 
 const BackgroundBoxStyled = styled(Box)(() => sx({
     backgroundColor: COLORS.BACKGROUND,
-    padding: { xs: "60px 0px", md: "120px 0px" }
+    padding: { xs: "64px 0px", md: "112px 0px" }
 })) as typeof Box;
 
 const ItemBoxStyled = styled(Box)(() => sx({
@@ -32,18 +32,34 @@ const ItemBoxStyled = styled(Box)(() => sx({
     flexDirection: "column",
     alignItems: "center",
     justifyContent: "center",
+    position: "relative",
+    overflow: "hidden",
     border: `1px solid ${COLORS.BLACK_10}`,
     backgroundColor: COLORS.WHITE,
-    borderRadius: "4px",
-    height: "300px",
-    width: "280px",
-    gap: "12px",
-    padding: "12px",
-    marginRight: "8px",
+    borderRadius: RADIUS.LG,
+    boxShadow: SHADOWS.XS,
+    height: { xs: "220px", md: "260px" },
+    width: { xs: "200px", md: "240px" },
+    gap: "20px",
+    padding: "20px",
     textAlign: "center",
+    transition: TRANSITIONS.BASE,
+    "::before": {
+        content: '""',
+        position: "absolute",
+        inset: 0,
+        background: "radial-gradient(120% 80% at 50% 0%, rgba(91,72,232,0.10) 0%, rgba(91,72,232,0) 60%)",
+        opacity: 0,
+        transition: "opacity 200ms"
+    },
     ":hover": {
-        backgroundColor: COLORS.PRIMARY_5,
         cursor: "pointer",
+        transform: "translateY(-4px)",
+        borderColor: COLORS.PRIMARY_20,
+        boxShadow: SHADOWS.MD,
+        "::before": {
+            opacity: 1
+        },
         svg: {
             transform: "scale(5)"
         }
@@ -61,10 +77,11 @@ const ItemIconBoxStyled = styled(Box)(() => sx({
 })) as typeof Box;
 
 const ItemBoxInnerContainer = styled(Box)(() => sx({
-    paddingTop: "24px",
+    paddingTop: "32px",
+    paddingBottom: "16px",
     display: "flex",
     justifyContent: "space-between",
-    gap: "8px",
+    gap: "16px",
     "a": {
         textDecoration: "none",
         color: "inherit"
@@ -73,34 +90,42 @@ const ItemBoxInnerContainer = styled(Box)(() => sx({
 
 const ArrowLeftBoxStyled = styled(Box)(() => sx({
     display: { xs: "none", md: "flex" },
-    padding: "8px",
+    padding: "12px",
     border: `1px solid ${COLORS.BLACK_10}`,
     position: "absolute",
-    backgroundColor: COLORS.WHITE,
+    backgroundColor: "rgba(255,255,255,0.9)",
+    backdropFilter: "blur(8px)",
+    boxShadow: SHADOWS.MD,
     borderRadius: "50%",
     zIndex: 100,
-    top: "calc(50% + 12px)",
-    left: "-16px",
+    top: "calc(50% + 24px)",
+    left: "-20px",
+    transition: TRANSITIONS.BASE,
     ":hover": {
-        backgroundColor: COLORS.PRIMARY_5,
-        border: `1px solid ${COLORS.PRIMARY}`,
+        backgroundColor: COLORS.WHITE,
+        borderColor: COLORS.PRIMARY_40,
+        transform: "scale(1.06)",
         cursor: "pointer"
     }
 })) as typeof Box;
 
 const ArrowRightBoxStyled = styled(Box)(() => sx({
     display: { xs: "none", md: "flex" },
-    padding: "8px",
+    padding: "12px",
     border: `1px solid ${COLORS.BLACK_10}`,
     position: "absolute",
-    backgroundColor: COLORS.WHITE,
+    backgroundColor: "rgba(255,255,255,0.9)",
+    backdropFilter: "blur(8px)",
+    boxShadow: SHADOWS.MD,
     borderRadius: "50%",
     zIndex: 100,
-    top: "calc(50% + 12px)",
-    right: "-16px",
+    top: "calc(50% + 24px)",
+    right: "-20px",
+    transition: TRANSITIONS.BASE,
     ":hover": {
-        backgroundColor: COLORS.PRIMARY_5,
-        border: `1px solid ${COLORS.PRIMARY}`,
+        backgroundColor: COLORS.WHITE,
+        borderColor: COLORS.PRIMARY_40,
+        transform: "scale(1.06)",
         cursor: "pointer"
     }
 })) as typeof Box;

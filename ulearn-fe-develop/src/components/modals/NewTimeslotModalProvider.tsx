@@ -1,6 +1,6 @@
 import { createContext, useEffect, useState, useMemo, useCallback } from "react";
 import { useTranslation } from "components/core/TranslationProvider";
-import { COLORS } from "../styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "../styles/constants/ColorsConstatnts";
 import { useAppDispatch, contextFactoryCreate, useAppSelector, useUpdateEffect } from "core/redux/reduxHooks";
 import { styled } from "@mui/material/styles";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
@@ -75,7 +75,7 @@ const SelectBoxStyled = styled(Box)({
     padding: "10px 12px",
     border: `1px solid ${COLORS.BLACK_10}`,
     flexFlow: "row noWrap",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     width: "100%",
     justifyContent: "space-between",
     gap: "8px",

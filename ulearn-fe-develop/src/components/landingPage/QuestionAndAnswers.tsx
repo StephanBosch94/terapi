@@ -1,22 +1,31 @@
 import { styled, experimental_sx as sx } from "@mui/material/styles";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, FONTS, RADIUS, SHADOWS, TRANSITIONS } from "components/styles/constants/ColorsConstatnts";
 import H2Styled from "components/styles/typography/H2Styled";
 import PStyled from "components/styles/typography/PStyled";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
 import { useTranslation } from "components/core/TranslationProvider";
-import KeyboardArrowUpIcon from 'assets/caret-up.svg';
 import KeyboardArrowDownIcon from 'assets/caret-down.svg';
 import React from "react";
 import { QuestionAndAnswersType as QuestionAndAnswers } from "core/services/Types/AppTypes";
-import H5Styled from "components/styles/typography/H5Styled";
 import Box from "@mui/material/Box";
-import Grid from "@mui/material/Grid";
-import Container from "@mui/material/Container";
 import { AnimatedContainer } from "components/styles/AnimatedContainerStyled";
 
 const BackgroundBoxStyled = styled(Box)(() => sx({
     backgroundColor: COLORS.BACKGROUND,
-    padding: "60px 0px"
+    padding: { xs: "64px 0px", md: "112px 0px" }
+})) as typeof Box;
+
+const LayoutBoxStyled = styled(Box)(() => sx({
+    display: "grid",
+    gridTemplateColumns: { xs: "1fr", md: "minmax(0, 5fr) minmax(0, 7fr)" },
+    gap: { xs: "32px", md: "64px" },
+    alignItems: "start"
+})) as typeof Box;
+
+const ListBoxStyled = styled(Box)(() => sx({
+    display: "flex",
+    flexDirection: "column",
+    gap: "12px"
 })) as typeof Box;
 
 const ItemListStyled = styled(Box)(() => sx({
@@ -25,70 +34,104 @@ const ItemListStyled = styled(Box)(() => sx({
     flexDirection: "column",
     color: COLORS.BLACK,
     backgroundColor: COLORS.WHITE,
-    borderRadius: "4px",
+    borderRadius: RADIUS.LG,
     border: `1px solid ${COLORS.BLACK_10}`,
-    padding: { xs: "20px 16px 20px 16px", md: "20px 16px 20px 23px" },
-    gap: "16px",
-    transition: "border-color .3s",
+    boxShadow: SHADOWS.XS,
+    transition: TRANSITIONS.BASE,
+    overflow: "hidden",
     ":hover": {
-        padding: { xs: "20px 16px 20px 13px", md: "20px 16px 20px 16px" },
-        cursor: "pointer",
-        borderTop: `1px solid ${COLORS.BLACK_10}`,
-        borderBottom: `1px solid ${COLORS.BLACK_10}`,
-        borderRight: `1px solid ${COLORS.BLACK_10}`,
-        borderLeft: `8px solid ${COLORS.PRIMARY}`,
-        backgroundColor: COLORS.PRIMARY_5
+        borderColor: COLORS.PRIMARY_20,
+        boxShadow: SHADOWS.SM
+    },
+    "&.open": {
+        borderColor: COLORS.PRIMARY_20,
+        boxShadow: SHADOWS.MD
     }
-
 })) as typeof Box;
 
-const ItemFirstRowStyled = styled(Box)(() => sx({
+const ItemFirstRowStyled = styled("button")(() => sx({
     display: "flex",
     width: "100%",
     flexFlow: "row noWrap",
     alignItems: "center",
     justifyContent: "space-between",
-    gap: "8px",
-    transition: "border-color 0.2s ease 0s, box-shadow 0.2s ease 0s",
-    boxShadow: "none"
-})) as typeof Box;
+    gap: "16px",
+    padding: { xs: "18px 20px", md: "22px 24px" },
+    border: "none",
+    background: "transparent",
+    font: "inherit",
+    color: "inherit",
+    textAlign: "left",
+    cursor: "pointer",
+    ":focus-visible": {
+        outline: "none",
+        boxShadow: `inset ${SHADOWS.FOCUS}`
+    }
+}));
 
 const IconStyled = styled(Box)(() => sx({
-    svg: {
-        transform: "scale(1)"
+    flex: "0 0 auto",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    width: "32px",
+    height: "32px",
+    borderRadius: RADIUS.PILL,
+    backgroundColor: COLORS.BLACK_5,
+    color: COLORS.BLACK,
+    transition: TRANSITIONS.BASE,
+    "&.open": {
+        backgroundColor: COLORS.PRIMARY,
+        color: COLORS.WHITE,
+        transform: "rotate(180deg)"
     }
 })) as typeof Box;
 
-const QuestionItem = ({ name, description }: { name: string, description: string }) => {
+const AnswerBoxStyled = styled(Box)(() => sx({
+    display: "grid",
+    gridTemplateRows: "0fr",
+    transition: "grid-template-rows 240ms cubic-bezier(0.2, 0, 0, 1)",
+    "&.open": {
+        gridTemplateRows: "1fr"
+    },
+    "> div": {
+        overflow: "hidden"
+    }
+})) as typeof Box;
+
+const QuestionItem = ({ name, description, id }: { name: string, description: string, id: string }) => {
     const { t, tContains } = useTranslation();
     const [open, setOpen] = React.useState(false);
+    const openClass = open ? "open" : "";
 
     return tContains(name) && tContains(description) && t(name) !== "" && t(description) !== "" ? (
-        <Grid item columns={12} style={{ padding: "0px", marginBottom: "16px" }}>
-            <ItemListStyled
-                sx={{
-                    borderLeft: { md: `1px solid ${COLORS.BLACK_10}`, xs: open ? `8px solid ${COLORS.PRIMARY}` : `1px solid ${COLORS.BLACK_10}` },
-                    padding: { md: "20px 16px 20px 23px", xs: open ? "20px 16px 20px 13px" : "20px 16px 20px 20px" },
-                }}
-                onClick={() => { setOpen(!open) }}>
-                <ItemFirstRowStyled >
-                    <H5Styled>{t(name)}</H5Styled>
-                    {open ? <IconStyled><KeyboardArrowUpIcon /></IconStyled> : <IconStyled><KeyboardArrowDownIcon /></IconStyled>}
-                </ItemFirstRowStyled>
-                <PStyled sx={{ display: open ? "block" : "none", paddingRight: "32px", color: COLORS.BLACK }}>{t(description)}</PStyled>
-            </ItemListStyled>
-        </Grid>
+        <ItemListStyled className={openClass}>
+            <ItemFirstRowStyled type="button" aria-expanded={open} aria-controls={id} onClick={() => { setOpen(!open) }}>
+                <Box component="span" sx={{ fontFamily: FONTS.DISPLAY, fontWeight: 600, letterSpacing: "-0.01em", fontSize: { xs: "1rem", md: "1.0625rem" } }}>{t(name)}</Box>
+                <IconStyled className={openClass}><KeyboardArrowDownIcon /></IconStyled>
+            </ItemFirstRowStyled>
+            <AnswerBoxStyled id={id} className={openClass} aria-hidden={!open}>
+                <div>
+                    <PStyled sx={{ padding: { xs: "0 20px 20px", md: "0 64px 24px 24px" } }}>{t(description)}</PStyled>
+                </div>
+            </AnswerBoxStyled>
+        </ItemListStyled>
     ) : <></>
 }
+
 const QuestionAndAnswers = ({ questionsAndAnswers, bgColor }: { questionsAndAnswers: QuestionAndAnswers[], bgColor: string }) => {
     const { t } = useTranslation();
     return (
         <BackgroundBoxStyled sx={{ backgroundColor: bgColor }}>
             <AnimatedContainer>
-                <H2Styled sx={{ marginBottom: "24px" }}>{t(TRANSLATION_KEYS.STUDENT_QUESTION_AND_ANSWERS.SECTION_TITLE)}</H2Styled>
-                <Grid container columns={12} spacing={4} sx={{ display: "flex", flexDirection: "column", width: "100%", margin: "0px" }}>
-                    {questionsAndAnswers.map((key, index) => <React.Fragment key={index}><QuestionItem name={key.nameKey} description={key.descriptionKey} /></React.Fragment>)}
-                </Grid>
+                <LayoutBoxStyled>
+                    <Box sx={{ position: { md: "sticky" }, top: { md: "96px" } }}>
+                        <H2Styled>{t(TRANSLATION_KEYS.STUDENT_QUESTION_AND_ANSWERS.SECTION_TITLE)}</H2Styled>
+                    </Box>
+                    <ListBoxStyled>
+                        {questionsAndAnswers.map((key, index) => <React.Fragment key={index}><QuestionItem id={`faq-answer-${index}`} name={key.nameKey} description={key.descriptionKey} /></React.Fragment>)}
+                    </ListBoxStyled>
+                </LayoutBoxStyled>
             </AnimatedContainer>
         </BackgroundBoxStyled>
     )

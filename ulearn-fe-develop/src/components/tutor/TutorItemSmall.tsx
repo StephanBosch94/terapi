@@ -4,7 +4,7 @@ import React from "react";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
 import { AppUserCardOverviewVM } from "core/services/Types/AppTypes";
 import { getProfilePhotoUrl } from "core/services/Utils/imageUtil";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS, SHADOWS, TRANSITIONS } from "components/styles/constants/ColorsConstatnts";
 import routes from "routes/routes";
 import { getUserRating, getUserName, getShortName } from "core/services/Utils/userUtils";
 import StarIcon from "assets/star-filled.svg";
@@ -22,16 +22,35 @@ const ItemBoxStyled = styled(Box)(() => sx({
     backgroundColor: COLORS.WHITE,
     display: "flex",
     flexDirection: "column",
-    p: "16px",
-    borderRadius: "8px",
+    p: "10px 10px 16px",
+    borderRadius: RADIUS.LG,
     border: `1px solid ${COLORS.BLACK_10}`,
+    boxShadow: SHADOWS.XS,
+    transition: TRANSITIONS.BASE,
     ":hover": {
         cursor: "pointer",
-        backgroundColor: COLORS.PRIMARY_5,
+        transform: "translateY(-4px)",
+        boxShadow: SHADOWS.MD,
+        borderColor: COLORS.PRIMARY_20,
+    },
+    ":hover .profile-image": {
+        transform: "scale(1.04)"
+    },
+    ".profile-image-frame": {
+        overflow: "hidden",
+        borderRadius: RADIUS.MD,
+        marginBottom: "8px",
+        backgroundColor: COLORS.BLACK_5,
+        lineHeight: 0
     },
     ".profile-image": {
         objectFit: "cover",
-        objectPosition: "50% 50%"
+        objectPosition: "50% 50%",
+        transition: "transform 400ms cubic-bezier(0.2, 0, 0, 1)"
+    },
+    "> a > div:not(.profile-image-frame)": {
+        paddingLeft: "6px",
+        paddingRight: "6px"
     }
 })) as typeof Box;
 
@@ -93,7 +112,9 @@ const TutorItemSmall = ({ user }: { user: (AppUserCardOverviewVM) }) => {
     return (
         <ItemBoxStyled>
             <Link href={routes.tutorIdPage.path(user.userId!)} style={{ textDecoration: "none", color: COLORS.BLACK }}>
-                <Image className="profile-image" src={getProfilePhotoUrl(user)} width={230} height={230} style={{ borderRadius: "8px" }} placeholder="blur" alt={getUserName(user)} blurDataURL={LOADING_IMAGES.GRAY.RECTANGLE} />
+                <div className="profile-image-frame">
+                    <Image className="profile-image" src={getProfilePhotoUrl(user)} width={230} height={230} placeholder="blur" alt={getUserName(user)} blurDataURL={LOADING_IMAGES.GRAY.RECTANGLE} />
+                </div>
                 <ContentBoxStyled>
                     <HeadingBoxStyled>
                         <Box sx={{ display: "inline-flex", gap: "8px", alignItems: "center" }}>

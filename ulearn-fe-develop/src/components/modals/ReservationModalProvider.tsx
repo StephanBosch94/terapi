@@ -3,7 +3,7 @@ import { useAppDispatch, useAppSelector, contextFactoryCreate, useUpdateEffect }
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import TutorPackageSaleSelectionLarge from "../profile/TutorPackageSaleSelectionLarge";
 import AvailabilityCalendar from "../profile/calendar/AvailabilityCalendar";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
 import CloseIcon from "assets/close.svg";
 import { useTranslation } from "components/core/TranslationProvider";
@@ -145,7 +145,7 @@ const AvailabilityBoxStyled = styled(Box)(() => sx({
     flexFlow: "column noWrap",
     overflowY: "auto",
     border: { xs: "none", md: `1px solid ${COLORS.BLACK_10}` },
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     padding: { xs: "0", md: "24px 24px 0" },
 })) as typeof Box;
 
@@ -162,7 +162,7 @@ const ContinueActiveButtonStyled = styled(PrimaryButtonRectangle)(() => sx({
 })) as typeof Box;
 
 const ContinueNonActiveButtonStyled = styled(PrimaryButton)(() => sx({
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     padding: "10px 12px",
     backgroundColor: COLORS.BLACK_10,
     color: COLORS.WHITE,
@@ -174,7 +174,7 @@ const ContinueNonActiveButtonStyled = styled(PrimaryButton)(() => sx({
 })) as typeof Box;
 
 const BackButtonStyled = styled(SecondaryButton)(() => sx({
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     padding: "10px 12px"
 })) as typeof Box;
 

@@ -1,4 +1,5 @@
 import { styled, experimental_sx as sx } from "@mui/material/styles";
+import { HeroBackgroundBoxStyled, HeroImageFrameStyled } from "components/styles/boxes/HeroStyled";
 import { COLORS } from "components/styles/constants/ColorsConstatnts";
 import React from "react";
 import H1Styled from "components/styles/typography/H1Styled";
@@ -17,10 +18,7 @@ import ArrowIcon from "assets/arrow-right.svg";
 import { ContainerStyled } from "components/styles/ContainerStyled";
 import InjectIcon from "components/core/icons/InjectIcon";
 
-const BackgroundBoxStyled = styled(Box)(() => sx({
-    backgroundColor: COLORS.WHITE,
-    padding: { xs: "32px 0px", md: "80px 0px" },
-})) as typeof Box;
+const BackgroundBoxStyled = HeroBackgroundBoxStyled;
 
 const LeftHeroSectionStyled = styled(Box)(() => sx({
     display: "flex",
@@ -121,13 +119,15 @@ const SubjectHero = ({ subject }: { subject: CodetableSubjectsResponse[0] }) => 
                             <InjectIcon category="emoji" iconName={subject.iconName ?? ""} size={48} />
                         </DesktopBoxStyled>
                     </TitleBoxStyled>
-                    <PStyled>{t(subject.heroTitleDescriptionKey ?? "")}</PStyled>
+                    <PStyled sx={{ fontSize: { xs: "1.0625rem", md: "1.1875rem" }, maxWidth: "580px" }}>{t(subject.heroTitleDescriptionKey ?? "")}</PStyled>
                     <Box sx={{ display: "block", paddingTop: { xs: "0px", md: "24px" } }}>
                         <PrimaryButton onClick={() => setOpen(UserRoleEnum.Student, "registration")}>{t(TRANSLATION_KEYS.SUBJECT_HERO.TEXT_BUTTON)} <ArrowIcon /></PrimaryButton>
                     </Box>
                 </LeftHeroSectionStyled>
                 <ImageBoxStyled>
-                    <Image src={getHeroImagePath(subject.enumKey ?? "")} placeholder="blur" blurDataURL={getBlurDataURL(subject.enumKey ?? "")} priority={true} quality={75} alt="Become fluent in your favorite language." width={424} height={408} />
+                    <HeroImageFrameStyled>
+                        <Image src={getHeroImagePath(subject.enumKey ?? "")} placeholder="blur" blurDataURL={getBlurDataURL(subject.enumKey ?? "")} priority={true} quality={75} alt="Become fluent in your favorite language." width={424} height={408} />
+                    </HeroImageFrameStyled>
                 </ImageBoxStyled>
             </ContainerCustomStyled>
         </BackgroundBoxStyled>

@@ -7,7 +7,7 @@ import { getProfilePhotoUrl } from "core/services/Utils/imageUtil";
 import { useAppDispatch, useAppSelector, contextFactoryCreate } from "core/redux/reduxHooks";
 import { LoadingStatusEnum } from "core/constants/enums/LoadingStatusEnum";
 import { ModalBoxStyled } from "../styles/boxes/ModalBoxStyled";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import H5Styled from "components/styles/typography/H5Styled";
 import ModalsHeader from "./common/ModalsHeader";
 import Box from "@mui/material/Box";
@@ -39,12 +39,12 @@ const TextBoxStyled = styled(Box)(() => sx({
         p: "8px",
         minHeight: "120px",
         resize: "none",
-        borderRadius: "4px"
+        borderRadius: RADIUS.MD
     }
 })) as typeof Box;
 
 const PrimaryButtonStyled = styled(PrimaryButton)(() => sx({
-    borderRadius: "4px"
+    borderRadius: RADIUS.MD
 })) as typeof PrimaryButton;
 
 type ReservationReviewContextType = {

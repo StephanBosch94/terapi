@@ -20,12 +20,12 @@ import TextField from "components/form/TextField";
 import { styled, experimental_sx as sx } from "@mui/material/styles";
 import H3Styled from "components/styles/typography/H3Styled";
 import { useAppDataContext } from "components/core/providers/AppProvider";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import PStyled from "components/styles/typography/PStyled";
 import { CodetableInterestsReponse, CodetableSubjectLevelsResponse, CodetableWeeklyGoalReponse, selectInterests, selectInterestsStatus, selectSubjectLevels, selectSubjectLevelsStatus, selectWeeklyGoals, selectWeeklyGoalsStatus, setInterests, setSubjectLevelsAsync, setWeeklyGoals } from "core/redux/codetableSlice";
 import { getLoadingStatus } from "core/services/Utils/apiUtil";
 import { TabsBoxShrinkedStyled } from "components/styles/boxes/TabsBoxShrinkedStyled";
-import { TabItemButtonStyled } from "components/styles/TabItemButtonStyled";
+import { TabItemButtonStyled, segmentedTabSx } from "components/styles/TabItemButtonStyled";
 import RegistrationStepBoxStyled from "components/styles/boxes/RegistrationStepBoxStyled";
 import { UIContext } from "components/core/UIContextProvider";
 import SaveButton from "./SaveButton";
@@ -66,7 +66,7 @@ const ItemDescriptionTypography = styled(PStyled)({
 }) as typeof Typography;
 
 const PrimaryButtonStyled = styled(PrimaryButton)(() => sx({
-    borderRadius: "4px"
+    borderRadius: RADIUS.MD
 })) as typeof PrimaryButton;
 
 const StartLearningButtonStyled = styled(PrimaryButtonStyled)(() => sx({
@@ -117,7 +117,7 @@ const ItemBoxStyled = styled(Box)(() => sx({
         display: "inline-flex",
         padding: "12px 16px",
         gap: "16px",
-        borderRadius: "4px",
+        borderRadius: RADIUS.MD,
         alignItems: "center",
         justifyContent: "flex-start",
     },
@@ -128,7 +128,7 @@ const ItemBoxStyled = styled(Box)(() => sx({
         display: "inline-flex",
         padding: "12px 16px",
         gap: "16px",
-        borderRadius: "4px",
+        borderRadius: RADIUS.MD,
         alignItems: "center",
         justifyContent: "flex-start",
     },
@@ -166,7 +166,7 @@ const NotificationSettingBoxStyled = styled(Box)(() => sx({
     alignItems: "flex-start",
     border: `1px solid ${COLORS.BLACK_10}`,
     padding: "12px 16px",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     ":hover": { cursor: "pointer" }
 })) as typeof Box;
 
@@ -870,11 +870,7 @@ const SettingsControllers = () => {
                     <TabItemButtonStyled
                         key={idx}
                         onClick={() => handleSetStep(x)}
-                        sx={{
-                            backgroundColor: currentStep === x.type ? COLORS.PRIMARY : "transparent",
-                            color: currentStep === x.type ? COLORS.WHITE : COLORS.BLACK,
-                            ":hover": { backgroundColor: currentStep === x.type ? COLORS.PRIMARY : COLORS.PRIMARY_10, color: currentStep === x.type ? COLORS.WHITE : COLORS.BLACK }
-                        }}>
+                        sx={segmentedTabSx(currentStep === x.type)}>
                         {t(x.tabKey)}
                     </TabItemButtonStyled>
                 ))}

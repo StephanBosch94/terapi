@@ -3,7 +3,7 @@ import Box from "@mui/material/Box";
 
 export const DashboardBoxStyled = styled(Box)(() => sx({
     width: "100%",
-    borderRadius: "4px",
+    borderRadius: "14px",
     display: "flex",
     gap: { xs: "8px", md: "16px" },
     flexDirection: "column",

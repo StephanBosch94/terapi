@@ -8,7 +8,7 @@ import { useEffect, useState, useRef } from "react";
 import routes from "routes/routes";
 import CircularProgress from "components/styles/CircularProgressStyled";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
-import { COLORS, getColor } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, getColor, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import { LoadingStatusEnum } from "core/constants/enums/LoadingStatusEnum";
 import ErrorLarge from "components/core/error/ErrorLarge";
 import { getProfilePhotoUrl } from "core/services/Utils/imageUtil";
@@ -304,7 +304,7 @@ const VideoCallMainBoxStyled = styled(Box)(() => sx({
     "video": {
         width: "100%",
         height: "auto",
-        borderRadius: "4px"
+        borderRadius: RADIUS.MD
     },
     ".invisible": {
         "width": "0",
@@ -371,7 +371,7 @@ const ReviewTextareaBoxStyled = styled(Box)(() => sx({
     fontWidth: "400",
     lineHeight: "20px",
     fontSize: "0.875rem",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     "textarea": {
         resize: "none",
         overflow: "hidden",
@@ -757,8 +757,8 @@ const CallConnectedView = ({ opponentId }: { opponentId: string }) => {
 
     return (
         <>
-            <video playsInline autoPlay ref={videoRef} style={{ display: webcamOn ? "block" : "none", borderRadius: "4px" }} />
-            <video playsInline autoPlay ref={displayRef} style={{ display: screenShareOn ? "block" : "none", borderRadius: "4px" }} />
+            <video playsInline autoPlay ref={videoRef} style={{ display: webcamOn ? "block" : "none", borderRadius: RADIUS.MD }} />
+            <video playsInline autoPlay ref={displayRef} style={{ display: screenShareOn ? "block" : "none", borderRadius: RADIUS.MD }} />
             <audio autoPlay ref={audioRef} />
             {!webcamOn && !screenShareOn ? (
                 <AvatarBoxStyled>

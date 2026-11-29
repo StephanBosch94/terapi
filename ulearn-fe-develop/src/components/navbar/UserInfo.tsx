@@ -9,7 +9,7 @@ import MatchingTutorsIcon from "assets/matching_tutors.svg";
 import React from "react";
 import { useTranslation } from "components/core/TranslationProvider";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import routes, { getProfilePath } from "routes/routes";
 import { useRouter } from "next/router";
 import { AvatarStyled } from "components/styles/user/AvatarStyled";
@@ -43,7 +43,7 @@ const UserProfile = styled(Box)(() => sx({
     alignItems: "center",
     gap: "8px",
     padding: "8px",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     ":hover": {
         backgroundColor: COLORS.PRIMARY_5
     }

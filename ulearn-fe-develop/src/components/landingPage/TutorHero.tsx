@@ -1,4 +1,5 @@
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, FONTS, GRADIENTS, SHADOWS } from "components/styles/constants/ColorsConstatnts";
+import { HeroBackgroundBoxStyled, HeroImageFrameStyled } from "components/styles/boxes/HeroStyled";
 import { styled, experimental_sx as sx } from "@mui/material/styles";
 import React, { useCallback, useState } from "react";
 import H1Styled from "components/styles/typography/H1Styled";
@@ -19,10 +20,7 @@ import { ContainerStyled } from "components/styles/ContainerStyled";
 import { usePriceLocalization } from "core/hooks/priceHook";
 import { useAppDataContext } from "components/core/providers/AppProvider";
 
-const BackgroundBoxStyled = styled(Box)(() => sx({
-    backgroundColor: COLORS.WHITE,
-    padding: { xs: "32px 0px", md: "80px 0px" }
-})) as typeof Box;
+const BackgroundBoxStyled = HeroBackgroundBoxStyled;
 
 const LeftHeroSectionStyled = styled(Box)(() => sx({
     display: "flex",
@@ -62,23 +60,24 @@ const SliderStyled = styled(Slider)(() => sx({
     width: { xs: "100%", md: "424px" },
     marginTop: "8px",
     '& .MuiSlider-thumb': {
-        height: "32px",
-        width: "32px",
+        height: "28px",
+        width: "28px",
         backgroundColor: COLORS.WHITE,
-        border: `1px solid ${COLORS.PRIMARY}`,
-        boxShadow: "2px 3px 6px rgba(0, 0, 0, 0.15), -1px -1px 6px rgba(0, 0, 0, 0.08)",
+        border: `2px solid ${COLORS.PRIMARY}`,
+        boxShadow: SHADOWS.MD,
         '&:focus, &:hover, &.Mui-active': {
-            boxShadow: "none"
+            boxShadow: SHADOWS.FOCUS
         }
     },
     '& .MuiSlider-track': {
         border: 'none',
-        height: "4px"
+        height: "6px",
+        background: GRADIENTS.PRIMARY
     },
     '& .MuiSlider-rail': {
         opacity: 1,
         backgroundColor: COLORS.PRIMARY_10,
-        height: "4px",
+        height: "6px",
     },
 })) as typeof Slider;
 
@@ -86,13 +85,15 @@ const AnimatedAmountBoxStyled = styled(Box)(() => sx({
     display: "flex",
     flexFlow: "column noWrap",
     color: COLORS.PRIMARY,
-    fontSize: { xs: "2rem", md: "4rem" },
-    lineHeight: { xs: "2rem", md: "4rem" },
-    fontWeight: "800 !important",
+    fontFamily: FONTS.DISPLAY,
+    letterSpacing: "-0.03em",
+    fontSize: { xs: "2.5rem", md: "4.5rem" },
+    lineHeight: { xs: "2.5rem", md: "4.5rem" },
+    fontWeight: "700 !important",
     ".numbers": {
         display: "flex",
         overflow: "hidden",
-        height: { xs: "2rem", md: "4rem" },
+        height: { xs: "2.5rem", md: "4.5rem" },
     },
     ".numbers span": {
         zIndex: 1,
@@ -238,7 +239,9 @@ const TutorHero = () => {
                         </Box>
                     </LeftHeroSectionStyled>
                     <ImageBoxStyled>
-                        <Image src="/images/tutor_hero.png" placeholder="blur" blurDataURL={LOADING_IMAGES.TUTOR_HERO.MAIN} width={440} height={424} quality={75} priority={true} alt="Start teaching and earn money on your schedule" />
+                        <HeroImageFrameStyled>
+                            <Image src="/images/tutor_hero.png" placeholder="blur" blurDataURL={LOADING_IMAGES.TUTOR_HERO.MAIN} width={440} height={424} quality={75} priority={true} alt="Start teaching and earn money on your schedule" />
+                        </HeroImageFrameStyled>
                     </ImageBoxStyled>
                 </ContainerCustomStyled>
             </BackgroundBoxStyled>

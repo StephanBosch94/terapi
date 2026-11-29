@@ -10,7 +10,7 @@ import PStyled from "components/styles/typography/PStyled";
 import { COLORS } from "components/styles/constants/ColorsConstatnts";
 
 const TitleDektopBoxStyled = styled(Box)<{ scrolled: string }>(({ scrolled }) => sx({
-    color: scrolled === "true" ? COLORS.WHITE : COLORS.BLACK,
+    color: COLORS.BLACK,
     display: "inline-flex",
     alignItems: "center",
     gap: "8px",

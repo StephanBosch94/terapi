@@ -9,7 +9,7 @@ import routes, { staticRoutes } from "routes/routes";
 import Link from "next/link";
 import { PrimaryButton } from "components/styles/PrimaryButton";
 import { PrimaryButtonRectangle } from "components/styles/PrimaryButtonRectangle";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import PStyled from "components/styles/typography/PStyled";
 import { CloseIconButton } from "components/styles/CloseIconModalStyled";
 import { SocialButtonStyled } from "components/styles/SocialButtonStyled";
@@ -70,7 +70,7 @@ const IconBoxStyled = styled(Box)(() => ({
 const OutlinedInputStyled = styled(OutlinedInput)(() => ({
     background: COLORS.WHITE,
     border: `1px solid ${(COLORS.BLACK_10)}`,
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     boxSizing: "border-box",
     ":hover": {
         borderColor: COLORS.BLACK_40

@@ -3,7 +3,7 @@ import { useAppSelector } from "core/redux/reduxHooks";
 import { styled, experimental_sx as sx } from "@mui/material/styles";
 import React from "react";
 import ChatIcon from "assets/chat.svg";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import ButtonUnstyled from '@mui/base/ButtonUnstyled';
 import routes from "routes/routes";
 import { selectShortUserInfo } from "core/redux/userSlice";
@@ -22,7 +22,7 @@ const NavbarButtonStyled = styled(ButtonUnstyled)(() => sx({
     display: "flex",
     alignItems: "center",
     gap: "8px",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     transition: "none",
     ":hover": {
         backgroundColor: COLORS.PRIMARY_5,

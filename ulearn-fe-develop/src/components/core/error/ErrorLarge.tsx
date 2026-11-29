@@ -3,7 +3,7 @@ import { styled, experimental_sx as sx } from "@mui/material/styles";
 import ButtonUnstyled from '@mui/base/ButtonUnstyled';
 import React from "react";
 import { DEFAULT_TRANSLATIONS, TRANSLATION_KEYS } from "core/constants/translationConstants";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import ErrorIcon from "assets/warning-circle.svg";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -29,7 +29,7 @@ const ErrorButtonStyled = styled(ButtonUnstyled)(() => sx({
     py: "8px",
     px: "16px",
     color: COLORS.WHITE,
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     fontWeight: 500,
     font: "inherit",
     fontSize: { xs: "0.95rem", md: "0.875rem" },
@@ -55,7 +55,7 @@ const ErrorLarge = ({ color, onClick }: { color?: string, onClick?: () => void }
         <ErrorBox color={color}>
             <Box width="100%" sx={{ svg: { transform: "scale(4)", color: COLORS.RED } }}><ErrorIcon /></Box>
             <Box width="100%" textAlign="center">
-                <Typography>{
+                <Typography component="div">{
                     tContains(descriptionKey)
                         ? <div dangerouslySetInnerHTML={{ __html: t((t(descriptionKey))) }} />
                         : <div dangerouslySetInnerHTML={{ __html: t((t((DEFAULT_TRANSLATIONS.ERRORS.GENERAL_ERROR)))) }} />

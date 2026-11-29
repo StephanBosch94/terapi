@@ -1,6 +1,6 @@
 import { styled, experimental_sx as sx } from "@mui/material/styles";
 import Box from "@mui/material/Box";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 
 const CustomBoxWithoutColorStyled = styled(Box)(() => sx({
     minWidth: { xs: "calc(100% - 32px)", md: "auto" },
@@ -10,7 +10,7 @@ const CustomBoxWithoutColorStyled = styled(Box)(() => sx({
     transform: 'translate(-50%, -50%)',
     padding: { xs: "20px 20px", md: "40px 40px" },
     textAlign: "center",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     backgroundColor: COLORS.WHITE,
     a: {
         textDecoration: "underline",

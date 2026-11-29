@@ -5,7 +5,7 @@ import ButtonUnstyled from '@mui/base/ButtonUnstyled';
 import React from "react";
 import { useTranslation } from "components/core/TranslationProvider";
 import { TRANSLATION_KEYS } from "core/constants/translationConstants";
-import { COLORS } from "components/styles/constants/ColorsConstatnts";
+import { COLORS, RADIUS } from "components/styles/constants/ColorsConstatnts";
 import BellIcon from "assets/bell.svg";
 import Box from "@mui/material/Box";
 import Menu from "components/menu/Menu";
@@ -27,7 +27,7 @@ const NavbarButtonStyled = styled(ButtonUnstyled)(() => sx({
     display: "flex",
     alignItems: "center",
     gap: "8px",
-    borderRadius: "4px",
+    borderRadius: RADIUS.MD,
     transition: "none",
     ":hover": {
         backgroundColor: COLORS.PRIMARY_5,
