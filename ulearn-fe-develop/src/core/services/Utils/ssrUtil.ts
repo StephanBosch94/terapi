@@ -38,7 +38,11 @@ const getLocale = (locale: string | undefined) => {
 export const fetchDefaultPageDataFromProps = async (props: GetServerSidePropsContext): Promise<DefaultPagePropsType> => {
     const detectedIp = requestIp.getClientIp(props.req);
     const cookiesCurrency = props.req.cookies[cookieConstants.currencyCode];
-    const resolvedCurrency = cookiesCurrency ?? (await CurrencyService.getDefaultCurrencyByIp(detectedIp ?? ""))?.data?.enumKey ?? COMMON_CONSTANTS.DEFAULT_CURRENCY_CODE;
+    // The IP lookup is a nice-to-have: if it fails, fall back to the default currency instead of failing the whole page.
+    const currencyByIp = cookiesCurrency
+        ? undefined
+        : await CurrencyService.getDefaultCurrencyByIp(detectedIp ?? "").catch(() => undefined);
+    const resolvedCurrency = cookiesCurrency ?? currencyByIp?.data?.enumKey ?? COMMON_CONSTANTS.DEFAULT_CURRENCY_CODE;
 
     return fetchDefaultPageData(props.locale, resolvedCurrency, props.req.headers);
 }
